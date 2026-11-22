@@ -79,17 +79,14 @@ class ArchiveFileSource(FileSource):
 
     @override
     def get_file_identifier(self) -> str:
-        # we need to include the file path, because the base identifier of the archive
-        # would apply to all files within
-        base_id = int(get_file_identifier(self._archive_path), base=16)
-        file_id = int(
-            hashlib.blake2b(str(self._file_path).encode(), digest_size=8).hexdigest()[
-                :8
-            ],
-            base=16,
-        )
+        # The archive identifier and the inner path are hashed together, because the
+        # archive identifier alone would apply to all files within and adding separate
+        # hashes allows collisions between different combinations.
+        archive_id: str = get_file_identifier(self._archive_path)
+        inner_path: str = self._file_path.as_posix().lower()
+        data: bytes = f"{archive_id}|{inner_path}".encode()
 
-        return hex(base_id + file_id)[2:11]
+        return hashlib.blake2b(data, digest_size=8).hexdigest()
 
     @override
     @classmethod
