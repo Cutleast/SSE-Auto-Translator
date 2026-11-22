@@ -79,9 +79,7 @@ class ModFile(BaseModel, metaclass=ABCMeta):
 
     @Cache.persistent_cache(
         cache_subfolder=Path("modfile_strings"),
-        id_generator=lambda self: FileSourceFactory.for_file_path(
-            self.full_path
-        ).get_file_identifier(),
+        id_generator=lambda self: self._get_cache_identifier(),
     )
     def get_strings(self) -> StringList:
         """
@@ -93,6 +91,22 @@ class ModFile(BaseModel, metaclass=ABCMeta):
         """
 
         return self._extract_strings()
+
+    def _get_cache_identifier(self) -> str:
+        """
+        Creates the identifier under which the strings of this file are cached.
+        Subclasses whose strings depend on further files must include the identifiers
+        of these files.
+
+        Returns:
+            str: Identifier of the file type and the file's current state.
+        """
+
+        file_identifier: str = FileSourceFactory.for_file_path(
+            self.full_path
+        ).get_file_identifier()
+
+        return f"{type(self).__name__}-{file_identifier}"
 
     @abstractmethod
     def _extract_strings(self) -> StringList:
