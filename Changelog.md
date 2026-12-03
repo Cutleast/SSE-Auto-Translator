@@ -1,3 +1,8 @@
+# v3.2.7 (Hotfix)
+
+- Replace Chromium Embedded Framework with webview2 (Edge WebView)
+- Fix UnicodeEncodeError when spell checking special characters
+
 # v3.2.6 (Hotfix)
 
 - Fix translations for adult mods not being found
