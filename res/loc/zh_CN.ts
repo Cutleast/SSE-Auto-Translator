@@ -2195,7 +2195,7 @@ Click on &quot;Show details&quot; to view used filter.</source>
 <context>
     <name>SpellCheckEdit</name>
     <message>
-        <location filename="src/ui/widgets/spell_check/spell_check_edit.py" line="69"/>
+        <location filename="src/ui/widgets/spell_check/spell_check_edit.py" line="78"/>
         <source>Add to dictionary</source>
         <translation>添加到词典</translation>
     </message>
