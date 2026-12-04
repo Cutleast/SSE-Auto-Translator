@@ -674,8 +674,8 @@ class Editor(QObject):
                 self.__language,
                 string.context,
             )
-            self.strings_changed.emit([string])
 
+        self.strings_changed.emit(qualified_strings)
         self.log.info(
             f"Run translation diagnostics for {len(qualified_strings)} string(s)."
         )
