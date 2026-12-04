@@ -4281,8 +4281,8 @@ Click on &quot;Show details&quot; to view used filter.</source>
 <context>
     <name>TranslatorDialog</name>
     <message>
-        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="392"/>
-        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="670"/>
+        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="393"/>
+        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="671"/>
         <source>Translate with API</source>
         <translation>使用 API 进行翻译</translation>
     </message>
@@ -4302,22 +4302,22 @@ Click on &quot;Show details&quot; to view used filter.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="381"/>
+        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="382"/>
         <source>Highlighted placeholders occur a different number of times in the translation than in the original (translation/original).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="402"/>
+        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="403"/>
         <source>Reset string</source>
         <translation>重置字符串</translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="412"/>
+        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="413"/>
         <source>Sync identical strings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="424"/>
+        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="425"/>
         <source>F1: Translation complete
 F2: Translation incomplete
 F3: No translation required
@@ -4325,17 +4325,17 @@ F4: Reset string</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="667"/>
+        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="668"/>
         <source>Translate selected part with API</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="762"/>
+        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="763"/>
         <source>Sync identical strings ({count} more)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="432"/>
+        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="433"/>
         <source>Status</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4355,12 +4355,12 @@ F4: Reset string</source>
         <translation type="unfinished">下一步</translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="440"/>
+        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="441"/>
         <source>Close</source>
         <translation type="unfinished">关闭</translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="736"/>
+        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="737"/>
         <source>Matching placeholders:</source>
         <translation type="unfinished"></translation>
     </message>

@@ -365,6 +365,7 @@ class TranslatorDialog(ExtendedWindow):
         self.__diagnostics_widget = DiagnosticsWidget()
         diagnostics_vlayout.addWidget(self.__diagnostics_widget)
 
+        main_splitter.setStretchFactor(0, 1)
         WidgetStateManager.get().register_state(
             "translator_dialog_main_splitter", main_splitter
         )
