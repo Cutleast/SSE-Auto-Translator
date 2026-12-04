@@ -1,6 +1,6 @@
 [project]
 name = "sse-auto-translator"
-version = "3.2.6"
+version = "3.2.7"
 description = "SSE Auto Translator"
 license = { file = "LICENSE" }
 authors = [{ name = "Cutleast", email = "cutleast@gmail.com" }]
@@ -12,7 +12,7 @@ dependencies = [
     "chunspell-next",
     "curl-cffi",
     "cutleast-core-lib[all]",
-    "deepl",
+    "deepl<2.0",
     "googletrans",
     "legacy-cgi",
     "libarchive-c",
@@ -21,7 +21,7 @@ dependencies = [
     "mod-manager-lib",
     "openai",
     "plyvel-next",
-    "PySide6==6.11.2",  # spinboxes have a padding issue in 6.11.3 and 6.12.0
+    "pyside6",
     "pytz",
     "pyuac",
     "pywin32",
@@ -63,17 +63,17 @@ line-length = 89
 [tool.ruff.lint]
 extend-select = ["D"]
 ignore = [
-    "D105",  # Missing docstring in magic method
-    "D200",  # One-line docstring should fit on one line
-    "D202",  # No blank line before function
-    "D205",  # 1 blank line required between summary line and description
-    "D212",  # Multi-line docstring summary should start at the second line
-    "D415",  # First line should end with a period
-    "RUF012",  # Mutable default values on class-level
-    "UP040",  # type MyTypeAlias instead of MyTypeAlias: TypeAlias (still incompatible with Nuitka)
-    "UP045",  # T | None instead of Optional[T]
-    "UP046",  # New type-parameter syntax for generic classes (still incompatible with Nuitka, see https://github.com/Nuitka/Nuitka/issues/2930)
-    "UP047",  # New type-parameter syntax for generic functions (still incompatible with Nuitka, see https://github.com/Nuitka/Nuitka/issues/2930)
+    "D105", # Missing docstring in magic method
+    "D200", # One-line docstring should fit on one line
+    "D202", # No blank line before function
+    "D205", # 1 blank line required between summary line and description
+    "D212", # Multi-line docstring summary should start at the second line
+    "D415", # First line should end with a period
+    "RUF012", # Mutable default values on class-level
+    "UP040", # type MyTypeAlias instead of MyTypeAlias: TypeAlias (still incompatible with Nuitka)
+    "UP045", # T | None instead of Optional[T]
+    "UP046", # New type-parameter syntax for generic classes (still incompatible with Nuitka, see https://github.com/Nuitka/Nuitka/issues/2930)
+    "UP047", # New type-parameter syntax for generic functions (still incompatible with Nuitka, see https://github.com/Nuitka/Nuitka/issues/2930)
 ]
 
 [tool.ruff.lint.per-file-ignores]

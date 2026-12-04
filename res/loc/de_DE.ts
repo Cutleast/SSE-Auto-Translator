@@ -3005,7 +3005,7 @@ Auf &quot;Mehr Details&quot; klicken, um den verwendeten Filter anzusehen.</tran
     <message>
         <location filename="src/core/scanner/scanner.py" line="404"/>
         <source>Failed to search for translation for &apos;{name}&apos; online</source>
-        <translation>Die Online-Suche nach einer Übersetzung für &apos;{name}&apos; ist fehlgeschlagen.</translation>
+        <translation>Die Online-Suche nach einer Übersetzung für &apos;{name}&apos; ist fehlgeschlagen</translation>
     </message>
     <message>
         <location filename="src/core/scanner/scanner.py" line="407"/>
@@ -3030,7 +3030,7 @@ Auf &quot;Mehr Details&quot; klicken, um den verwendeten Filter anzusehen.</tran
     <message>
         <location filename="src/core/scanner/scanner.py" line="767"/>
         <source>No original mod installed for translation &apos;{name}&apos;</source>
-        <translation>Für die Übersetzung &apos;{name}&apos; ist keine Original-Mod installiert.</translation>
+        <translation>Für die Übersetzung &apos;{name}&apos; ist keine Original-Mod installiert</translation>
     </message>
     <message>
         <location filename="src/core/scanner/scanner.py" line="770"/>
