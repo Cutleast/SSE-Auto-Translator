@@ -21,7 +21,7 @@ dependencies = [
     "mod-manager-lib",
     "openai",
     "plyvel-next",
-    "pyside6",
+    "pyside6==6.11.1", # newer versions have bugs either with incorrect spinbox paddings or QSS semantics
     "pytz",
     "pyuac",
     "pywin32",
