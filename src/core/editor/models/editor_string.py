@@ -33,3 +33,9 @@ class EditorString(BaseModel):
 
     diagnostics: Optional[TranslationDiagnostics] = None
     """The diagnostics of the translation, if any."""
+
+    term_candidate_usages: Optional[int] = None
+    """
+    The number of unfinished strings containing this string if it is an unfinished name
+    without a glossary term, None if it is no glossary term candidate.
+    """

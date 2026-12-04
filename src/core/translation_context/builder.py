@@ -141,6 +141,20 @@ class ContextBuilder(QObject):
 
         return self.__get_glossary().get_terms_of_strings(texts, all_strings)
 
+    def has_glossary_term(self, original: str) -> bool:
+        """
+        Checks if the database or the user-configured glossary already contain a term
+        with the specified original text, ignoring case.
+
+        Args:
+            original (str): The original text of the term.
+
+        Returns:
+            bool: If a term with the original text already exists.
+        """
+
+        return self.__get_glossary().has_term(original)
+
     def __build(
         self,
         strings: dict[Path, StringList],

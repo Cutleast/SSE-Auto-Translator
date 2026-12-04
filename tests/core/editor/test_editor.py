@@ -333,39 +333,78 @@ class TestEditor(BaseTest):
         assert [s.string for s in saved_hoods] == ["Kapuze"] * 4
 
     @staticmethod
-    def __create_editor(tmp_path: Path) -> Editor:
+    def __create_string(
+        index: int,
+        original: str,
+        status: StringStatus = StringStatus.TranslationRequired,
+        is_name: bool = False,
+    ) -> PluginString:
         """
-        Creates an editor for a translation with a name and a string containing it.
+        Creates a plugin string of the test mod file.
+
+        Args:
+            index (int): The index of the string, used for its form id.
+            original (str): The original text.
+            status (StringStatus, optional):
+                The status of the string. Defaults to StringStatus.TranslationRequired.
+            is_name (bool, optional): Whether the string is a name. Defaults to False.
+
+        Returns:
+            PluginString: The created string.
+        """
+
+        return PluginString(
+            form_id=f"{0x05000800 + index:08X}|Test.esp",
+            type="CELL FULL" if is_name else "INFO NAM1",
+            original=original,
+            string=(
+                original.upper() if status != StringStatus.TranslationRequired else None
+            ),
+            status=status,
+        )
+
+    @staticmethod
+    def __create_editor(
+        tmp_path: Path,
+        strings: Optional[StringList] = None,
+        database_strings: Optional[StringList] = None,
+        build_context: bool = True,
+    ) -> Editor:
+        """
+        Creates an editor for a translation with the specified strings.
 
         Args:
             tmp_path (Path): Temporary directory used as user data path.
+            strings (Optional[StringList], optional):
+                The strings of the edited translation. Defaults to a name and a string
+                containing it.
+            database_strings (Optional[StringList], optional):
+                The strings of a translation in the database. Defaults to None.
+            build_context (bool, optional):
+                Whether to build the translation context. Defaults to True.
 
         Returns:
-            Editor: The created editor with a built translation context.
+            Editor: The created editor.
         """
+
+        if strings is None:
+            strings = [
+                TestEditor.__create_string(0, "Whiterun", is_name=True),
+                TestEditor.__create_string(1, "Go to Whiterun."),
+            ]
 
         database = MagicMock(spec=TranslationDatabase)
         database.vanilla_translation.strings = {}
         database.user_translations = []
+        if database_strings is not None:
+            database_translation = MagicMock(spec=Translation)
+            database_translation.strings = {Path("Database.esp"): database_strings}
+            database.user_translations = [database_translation]
+
         config = MagicMock(spec=TranslatorConfig)
         config.glossary = {}
         translation = MagicMock(spec=Translation)
-        translation.strings = {
-            Path("Test.esp"): [
-                PluginString(
-                    form_id="05000800|Test.esp",
-                    type="CELL FULL",
-                    original="Whiterun",
-                    status=StringStatus.TranslationRequired,
-                ),
-                PluginString(
-                    form_id="05000801|Test.esp",
-                    type="INFO NAM1",
-                    original="Go to Whiterun.",
-                    status=StringStatus.TranslationRequired,
-                ),
-            ]
-        }
+        translation.strings = {Path("Test.esp"): strings}
 
         editor = Editor(
             translation,
@@ -377,7 +416,8 @@ class TestEditor(BaseTest):
             tmp_path,
             DICTIONARY_PATH,
         )
-        editor.build_string_context()
+        if build_context:
+            editor.build_string_context()
 
         return editor
 
@@ -440,3 +480,172 @@ class TestEditor(BaseTest):
 
         # then
         assert TestEditor.__get_mod_terms(text) == []
+
+    @staticmethod
+    def __create_candidate_editor(tmp_path: Path) -> Editor:
+        """
+        Creates an editor with an unfinished name, a duplicate of it and three strings
+        containing it, of which one is complete, and collects the term candidates.
+
+        Args:
+            tmp_path (Path): Temporary directory used as user data path.
+
+        Returns:
+            Editor: The created editor.
+        """
+
+        editor: Editor = TestEditor.__create_editor(
+            tmp_path,
+            [
+                TestEditor.__create_string(0, "Whiterun", is_name=True),
+                TestEditor.__create_string(1, "Whiterun", is_name=True),
+                TestEditor.__create_string(2, "Go to Whiterun."),
+                TestEditor.__create_string(3, "The guards of whiterun are tough."),
+                TestEditor.__create_string(
+                    4, "Whiterun is nice.", StringStatus.TranslationComplete
+                ),
+                TestEditor.__create_string(5, "Go to Riverwood."),
+            ],
+            build_context=False,
+        )
+        editor.build_term_candidates()
+
+        return editor
+
+    def test_initialize_counts_term_candidate_usages(self, tmp_path: Path) -> None:
+        """
+        Tests that initializing the editor counts the unfinished strings containing an
+        unfinished name, excluding the strings that are the name itself.
+        """
+
+        # given
+        editor: Editor = TestEditor.__create_editor(
+            tmp_path,
+            [
+                TestEditor.__create_string(0, "Whiterun", is_name=True),
+                TestEditor.__create_string(1, "Whiterun", is_name=True),
+                TestEditor.__create_string(2, "Go to Whiterun."),
+                TestEditor.__create_string(3, "The guards of whiterun are tough."),
+                TestEditor.__create_string(
+                    4, "Whiterun is nice.", StringStatus.TranslationComplete
+                ),
+                TestEditor.__create_string(5, "Go to Riverwood."),
+            ],
+            build_context=False,
+        )
+
+        # when
+        editor.initialize()
+
+        # then
+        assert [s.term_candidate_usages for s in editor.all_strings] == [
+            2,
+            2,
+            None,
+            None,
+            None,
+            None,
+        ]
+
+    def test_completed_name_is_no_term_candidate(self, tmp_path: Path) -> None:
+        """
+        Tests that a name is no longer a term candidate once it is complete.
+        """
+
+        # given
+        editor: Editor = TestEditor.__create_candidate_editor(tmp_path)
+        name, duplicate, *_ = editor.all_strings
+        changed_strings: list[list[EditorString]] = []
+        editor.strings_changed.connect(changed_strings.append)
+
+        # when
+        editor.set_string_status(
+            name, StringStatus.TranslationComplete, sync_identical=False
+        )
+
+        # then
+        assert name.term_candidate_usages is None
+        assert duplicate.term_candidate_usages == 2
+        assert any(s is name for s in changed_strings[-1])
+
+    def test_completing_containing_string_decreases_usages(self, tmp_path: Path) -> None:
+        """
+        Tests that the usages of a term candidate decrease when a string containing it
+        is completed and increase again when it is reset.
+        """
+
+        # given
+        editor: Editor = TestEditor.__create_candidate_editor(tmp_path)
+        name, duplicate, text, *_ = editor.all_strings
+        changed_strings: list[list[EditorString]] = []
+        editor.strings_changed.connect(changed_strings.append)
+
+        # when
+        editor.set_status([text], StringStatus.TranslationComplete)
+
+        # then
+        assert name.term_candidate_usages == 1
+        assert duplicate.term_candidate_usages == 1
+        assert any(s is name for s in changed_strings[-1])
+        assert any(s is duplicate for s in changed_strings[-1])
+
+        # when
+        editor.reset_strings([text])
+
+        # then
+        assert name.term_candidate_usages == 2
+
+    def test_reset_name_becomes_term_candidate_again(self, tmp_path: Path) -> None:
+        """
+        Tests that a name which was complete from the start becomes a term candidate
+        when it is reset.
+        """
+
+        # given
+        editor: Editor = TestEditor.__create_editor(
+            tmp_path,
+            [
+                TestEditor.__create_string(
+                    0, "Whiterun", StringStatus.TranslationComplete, is_name=True
+                ),
+                TestEditor.__create_string(1, "Go to Whiterun."),
+            ],
+            build_context=False,
+        )
+        editor.build_term_candidates()
+        name: EditorString = editor.all_strings[0]
+        assert name.term_candidate_usages is None
+
+        # when
+        editor.reset_string(name, sync_identical=False)
+
+        # then
+        assert name.term_candidate_usages == 1
+
+    def test_database_names_are_no_term_candidates(self, tmp_path: Path) -> None:
+        """
+        Tests that names that already have a term in the database are no term
+        candidates.
+        """
+
+        # given
+        editor: Editor = TestEditor.__create_editor(
+            tmp_path,
+            [
+                TestEditor.__create_string(0, "Whiterun", is_name=True),
+                TestEditor.__create_string(1, "Riverwood", is_name=True),
+                TestEditor.__create_string(2, "Go from Whiterun to Riverwood."),
+            ],
+            database_strings=[
+                TestEditor.__create_string(
+                    0, "WHITERUN", StringStatus.TranslationComplete, is_name=True
+                )
+            ],
+            build_context=False,
+        )
+
+        # when
+        editor.build_term_candidates()
+
+        # then
+        assert [s.term_candidate_usages for s in editor.all_strings] == [None, 1, None]

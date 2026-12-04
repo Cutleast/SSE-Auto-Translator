@@ -8,8 +8,13 @@ from pathlib import Path
 from typing import Optional
 from unittest.mock import MagicMock
 
+import pytest
+
 from core.config.translator_config import TranslatorConfig
 from core.database.database import TranslationDatabase
+from core.database.translation import Translation
+from core.file_types.plugin.string import PluginString
+from core.string.string_status import StringStatus
 from core.string.types import StringList
 from core.translation_context.glossary import TranslationGlossary
 from core.utilities.text import find_term, get_words, normalize_word, plain_text
@@ -47,12 +52,17 @@ class TestTranslationGlossary:
     """Words used for generating terms and texts with many overlaps."""
 
     @staticmethod
-    def __create_glossary(user_glossary: dict[str, str]) -> TranslationGlossary:
+    def __create_glossary(
+        user_glossary: dict[str, str], database_strings: Optional[StringList] = None
+    ) -> TranslationGlossary:
         """
-        Creates a glossary with an empty database and the specified user glossary.
+        Creates a glossary with the specified user glossary and a database with a single
+        translation containing the specified strings.
 
         Args:
             user_glossary (dict[str, str]): The user-configured glossary.
+            database_strings (Optional[StringList], optional):
+                The strings of the database translation. Defaults to None.
 
         Returns:
             TranslationGlossary: The created glossary.
@@ -61,6 +71,11 @@ class TestTranslationGlossary:
         database = MagicMock(spec=TranslationDatabase)
         database.vanilla_translation.strings = {}
         database.user_translations = []
+        if database_strings is not None:
+            translation = MagicMock(spec=Translation)
+            translation.strings = {Path("Test.esp"): database_strings}
+            database.user_translations = [translation]
+
         config = MagicMock(spec=TranslatorConfig)
         config.glossary = user_glossary
 
@@ -185,3 +200,92 @@ class TestTranslationGlossary:
         ]
         assert actual == expected
         assert any(expected), "The generated texts should contain glossary terms."
+
+    @staticmethod
+    def __create_name(original: str) -> PluginString:
+        """
+        Creates an untranslated plugin string that is a name.
+
+        Args:
+            original (str): The original text of the name.
+
+        Returns:
+            PluginString: The created name string.
+        """
+
+        return PluginString(
+            form_id="05000800|Test.esp",
+            type="CELL FULL",
+            original=original,
+            status=StringStatus.TranslationRequired,
+        )
+
+    @pytest.mark.parametrize(
+        "original, expected",
+        [
+            ("Whiterun", True),
+            ("Hjo", True),
+            ("Ab", False),
+            ("Ab!", False),
+            ("whiterun", False),
+            ("The Elder Scroll Of Dragons", True),
+            ("The Elder Scroll Of Two Dragons", False),
+            ("123", False),
+        ],
+    )
+    def test_is_term_name(self, original: str, expected: bool) -> None:
+        """
+        Tests that only names with enough characters, a limited number of words and an
+        uppercase letter are suitable for glossary terms.
+        """
+
+        # given
+        string: PluginString = TestTranslationGlossary.__create_name(original)
+
+        # when
+        result: bool = TranslationGlossary.is_term_name(string)
+
+        # then
+        assert result is expected
+
+    def test_is_term_name_rejects_non_names(self) -> None:
+        """
+        Tests that strings which are no names are not suitable for glossary terms.
+        """
+
+        # given
+        string = PluginString(
+            form_id="05000801|Test.esp",
+            type="INFO NAM1",
+            original="Whiterun",
+            status=StringStatus.TranslationRequired,
+        )
+
+        # when
+        result: bool = TranslationGlossary.is_term_name(string)
+
+        # then
+        assert not result
+
+    def test_has_term(self) -> None:
+        """
+        Tests that terms from the database and the user glossary are found ignoring
+        case, but names that are unfinished in the database are not.
+        """
+
+        # given
+        completed_name: PluginString = TestTranslationGlossary.__create_name("Whiterun")
+        completed_name.string = "Weißlauf"
+        completed_name.status = StringStatus.TranslationComplete
+        unfinished_name: PluginString = TestTranslationGlossary.__create_name("Riften")
+        glossary: TranslationGlossary = TestTranslationGlossary.__create_glossary(
+            {"Dark Brotherhood": "Dunkle Bruderschaft"},
+            [completed_name, unfinished_name],
+        )
+
+        # then
+        assert glossary.has_term("Whiterun")
+        assert glossary.has_term("WHITERUN")
+        assert glossary.has_term("dark brotherhood")
+        assert not glossary.has_term("Riften")
+        assert not glossary.has_term("Solitude")

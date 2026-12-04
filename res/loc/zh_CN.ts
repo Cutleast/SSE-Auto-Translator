@@ -555,18 +555,18 @@ This list only affects translations from Nexus Mods!</source>
 <context>
     <name>ContextBuilder</name>
     <message>
-        <location filename="src/core/translation_context/builder.py" line="203"/>
+        <location filename="src/core/translation_context/builder.py" line="217"/>
         <source>Building translation context...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/core/translation_context/builder.py" line="212"/>
+        <location filename="src/core/translation_context/builder.py" line="226"/>
         <source>Collecting glossary terms...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/core/translation_context/builder.py" line="288"/>
-        <location filename="src/core/translation_context/builder.py" line="347"/>
+        <location filename="src/core/translation_context/builder.py" line="302"/>
+        <location filename="src/core/translation_context/builder.py" line="361"/>
         <source>Searching similar strings...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1136,13 +1136,18 @@ If you don’t have a Nexus Mods Premium account SSE-AT must be linked to &quot;
 <context>
     <name>Editor</name>
     <message>
-        <location filename="src/core/editor/editor.py" line="242"/>
+        <location filename="src/core/editor/editor.py" line="279"/>
         <source>Translating with API...</source>
         <translation>使用 API 翻译中...</translation>
     </message>
     <message>
-        <location filename="src/core/editor/editor.py" line="643"/>
-        <location filename="src/core/editor/editor.py" line="660"/>
+        <location filename="src/core/editor/editor.py" line="717"/>
+        <source>Collecting glossary term candidates...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="src/core/editor/editor.py" line="852"/>
+        <location filename="src/core/editor/editor.py" line="869"/>
         <source>Running translation diagnostics...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3738,27 +3743,37 @@ Click on &quot;Show details&quot; to view used filter.</source>
 <context>
     <name>StringsWidget.Columns</name>
     <message>
-        <location filename="src/ui/translation_editor/editor/strings_widget.py" line="53"/>
+        <location filename="src/ui/translation_editor/editor/strings_widget.py" line="54"/>
         <source>ID</source>
         <translation type="unfinished">ID</translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/strings_widget.py" line="78"/>
+        <location filename="src/ui/translation_editor/editor/strings_widget.py" line="79"/>
         <source>Original</source>
         <translation type="unfinished">原文</translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/strings_widget.py" line="101"/>
+        <location filename="src/ui/translation_editor/editor/strings_widget.py" line="102"/>
         <source>String</source>
         <translation type="unfinished">译文</translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/strings_widget.py" line="130"/>
+        <location filename="src/ui/translation_editor/editor/strings_widget.py" line="131"/>
         <source>Status</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/strings_widget.py" line="166"/>
+        <location filename="src/ui/translation_editor/editor/strings_widget.py" line="168"/>
+        <source>Glossary term candidates that should be translated first</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="src/ui/translation_editor/editor/strings_widget.py" line="186"/>
+        <source>Glossary term candidate - unfinished strings using it: {count}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="src/ui/translation_editor/editor/strings_widget.py" line="211"/>
         <source>Diagnostics</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3971,12 +3986,12 @@ Click on &quot;Show details&quot; to view used filter.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/core/translation_context/glossary.py" line="386"/>
+        <location filename="src/core/translation_context/glossary.py" line="426"/>
         <source>Collecting glossary terms...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/core/translation_context/glossary.py" line="412"/>
+        <location filename="src/core/translation_context/glossary.py" line="452"/>
         <source>Scanning for glossary terms...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4266,8 +4281,8 @@ Click on &quot;Show details&quot; to view used filter.</source>
 <context>
     <name>TranslatorDialog</name>
     <message>
-        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="392"/>
-        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="670"/>
+        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="393"/>
+        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="671"/>
         <source>Translate with API</source>
         <translation>使用 API 进行翻译</translation>
     </message>
@@ -4287,22 +4302,22 @@ Click on &quot;Show details&quot; to view used filter.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="381"/>
+        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="382"/>
         <source>Highlighted placeholders occur a different number of times in the translation than in the original (translation/original).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="402"/>
+        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="403"/>
         <source>Reset string</source>
         <translation>重置字符串</translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="412"/>
+        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="413"/>
         <source>Sync identical strings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="424"/>
+        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="425"/>
         <source>F1: Translation complete
 F2: Translation incomplete
 F3: No translation required
@@ -4310,17 +4325,17 @@ F4: Reset string</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="667"/>
+        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="668"/>
         <source>Translate selected part with API</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="762"/>
+        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="763"/>
         <source>Sync identical strings ({count} more)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="432"/>
+        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="433"/>
         <source>Status</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4340,12 +4355,12 @@ F4: Reset string</source>
         <translation type="unfinished">下一步</translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="440"/>
+        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="441"/>
         <source>Close</source>
         <translation type="unfinished">关闭</translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="736"/>
+        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="737"/>
         <source>Matching placeholders:</source>
         <translation type="unfinished"></translation>
     </message>

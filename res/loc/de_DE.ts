@@ -557,18 +557,18 @@ Diese Liste hat nur eine Auswirkung auf Übersetzungen von Nexus Mods!</translat
 <context>
     <name>ContextBuilder</name>
     <message>
-        <location filename="src/core/translation_context/builder.py" line="203"/>
+        <location filename="src/core/translation_context/builder.py" line="217"/>
         <source>Building translation context...</source>
         <translation>Übersetzungskontext wird gebaut...</translation>
     </message>
     <message>
-        <location filename="src/core/translation_context/builder.py" line="212"/>
+        <location filename="src/core/translation_context/builder.py" line="226"/>
         <source>Collecting glossary terms...</source>
         <translation>Glossarbegriffe werden gesammelt...</translation>
     </message>
     <message>
-        <location filename="src/core/translation_context/builder.py" line="288"/>
-        <location filename="src/core/translation_context/builder.py" line="347"/>
+        <location filename="src/core/translation_context/builder.py" line="302"/>
+        <location filename="src/core/translation_context/builder.py" line="361"/>
         <source>Searching similar strings...</source>
         <translation>Ähnliche Strings werden gesucht...</translation>
     </message>
@@ -1138,13 +1138,18 @@ Wenn du keinen Nexus Mods Premium Account hast, muss SSE-AT mit &quot;Mod Manage
 <context>
     <name>Editor</name>
     <message>
-        <location filename="src/core/editor/editor.py" line="242"/>
+        <location filename="src/core/editor/editor.py" line="279"/>
         <source>Translating with API...</source>
         <translation>Wird mit API übersetzt...</translation>
     </message>
     <message>
-        <location filename="src/core/editor/editor.py" line="643"/>
-        <location filename="src/core/editor/editor.py" line="660"/>
+        <location filename="src/core/editor/editor.py" line="717"/>
+        <source>Collecting glossary term candidates...</source>
+        <translation>Glossarkandidaten werden gesammelt...</translation>
+    </message>
+    <message>
+        <location filename="src/core/editor/editor.py" line="852"/>
+        <location filename="src/core/editor/editor.py" line="869"/>
         <source>Running translation diagnostics...</source>
         <translation>Übersetzungsdiagnosen werden durchgeführt...</translation>
     </message>
@@ -3747,27 +3752,37 @@ Auf &quot;Mehr Details&quot; klicken, um den verwendeten Filter anzusehen.</tran
 <context>
     <name>StringsWidget.Columns</name>
     <message>
-        <location filename="src/ui/translation_editor/editor/strings_widget.py" line="53"/>
+        <location filename="src/ui/translation_editor/editor/strings_widget.py" line="54"/>
         <source>ID</source>
         <translation>ID</translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/strings_widget.py" line="78"/>
+        <location filename="src/ui/translation_editor/editor/strings_widget.py" line="79"/>
         <source>Original</source>
         <translation>Original</translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/strings_widget.py" line="101"/>
+        <location filename="src/ui/translation_editor/editor/strings_widget.py" line="102"/>
         <source>String</source>
         <translation>String</translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/strings_widget.py" line="130"/>
+        <location filename="src/ui/translation_editor/editor/strings_widget.py" line="131"/>
         <source>Status</source>
         <translation>Status</translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/strings_widget.py" line="166"/>
+        <location filename="src/ui/translation_editor/editor/strings_widget.py" line="168"/>
+        <source>Glossary term candidates that should be translated first</source>
+        <translation>Kandidaten für Glossarbegriffe, die zuerst übersetzt werden sollten</translation>
+    </message>
+    <message>
+        <location filename="src/ui/translation_editor/editor/strings_widget.py" line="186"/>
+        <source>Glossary term candidate - unfinished strings using it: {count}</source>
+        <translation>Kandidat für einen Glossarbegriff – unvollständige Strings, in denen er vorkommt: {count}</translation>
+    </message>
+    <message>
+        <location filename="src/ui/translation_editor/editor/strings_widget.py" line="211"/>
         <source>Diagnostics</source>
         <translation>Diagnose</translation>
     </message>
@@ -3980,12 +3995,12 @@ Auf &quot;Mehr Details&quot; klicken, um den verwendeten Filter anzusehen.</tran
         <translation>Der Begriff kommt aus der Übersetzungsdatenbank.</translation>
     </message>
     <message>
-        <location filename="src/core/translation_context/glossary.py" line="386"/>
+        <location filename="src/core/translation_context/glossary.py" line="426"/>
         <source>Collecting glossary terms...</source>
         <translation>Glossarbegriffe werden gesammelt...</translation>
     </message>
     <message>
-        <location filename="src/core/translation_context/glossary.py" line="412"/>
+        <location filename="src/core/translation_context/glossary.py" line="452"/>
         <source>Scanning for glossary terms...</source>
         <translation>Nach Glossarbegriffen scannen...</translation>
     </message>
@@ -4277,8 +4292,8 @@ Auf &quot;Mehr Details&quot; klicken, um den verwendeten Filter anzusehen.</tran
 <context>
     <name>TranslatorDialog</name>
     <message>
-        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="392"/>
-        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="670"/>
+        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="393"/>
+        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="671"/>
         <source>Translate with API</source>
         <translation>Mit der API übersetzen</translation>
     </message>
@@ -4298,22 +4313,22 @@ Auf &quot;Mehr Details&quot; klicken, um den verwendeten Filter anzusehen.</tran
         <translation>Diagnose</translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="381"/>
+        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="382"/>
         <source>Highlighted placeholders occur a different number of times in the translation than in the original (translation/original).</source>
         <translation>Hervorgehobene Platzhalter kommen in der Übersetzung nicht genauso oft vor wie im Original (Übersetzung/Original).</translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="402"/>
+        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="403"/>
         <source>Reset string</source>
         <translation>String zurücksetzen</translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="412"/>
+        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="413"/>
         <source>Sync identical strings</source>
         <translation>Identische Strings synchronisieren</translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="424"/>
+        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="425"/>
         <source>F1: Translation complete
 F2: Translation incomplete
 F3: No translation required
@@ -4324,17 +4339,17 @@ F3: Keine Übersetzung erforderlich
 F4: String zurücksetzen</translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="667"/>
+        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="668"/>
         <source>Translate selected part with API</source>
         <translation>Markierten Teil mit der API übersetzen</translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="762"/>
+        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="763"/>
         <source>Sync identical strings ({count} more)</source>
         <translation>Identische Strings synchronisieren ({count} weitere)</translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="432"/>
+        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="433"/>
         <source>Status</source>
         <translation>Status</translation>
     </message>
@@ -4354,12 +4369,12 @@ F4: String zurücksetzen</translation>
         <translation>Weiter</translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="440"/>
+        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="441"/>
         <source>Close</source>
         <translation>Schließen</translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="736"/>
+        <location filename="src/ui/translation_editor/editor/dialog/dialog.py" line="737"/>
         <source>Matching placeholders:</source>
         <translation>Übereinstimmende Platzhalter:</translation>
     </message>

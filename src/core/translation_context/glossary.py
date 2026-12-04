@@ -25,7 +25,7 @@ from core.config.translator_config import TranslatorConfig
 from core.database.database import TranslationDatabase
 from core.database.translation import Translation
 from core.string.string_status import StringStatus
-from core.string.types import StringList
+from core.string.types import String, StringList
 from core.utilities.text import (
     find_term,
     get_words,
@@ -138,6 +138,7 @@ class TranslationGlossary(QObject):
     __database: TranslationDatabase
 
     __database_glossary: list[Term]
+    __database_term_keys: set[str]
     __database_examples: dict[str, list[Example]]
 
     def __init__(
@@ -181,39 +182,78 @@ class TranslationGlossary(QObject):
                 )
 
         self.__database_glossary = unique(self.__database_glossary, lambda t: t.original)
+        self.__database_term_keys = {
+            term.original.lower() for term in self.__database_glossary
+        }
         self.__database_examples = self.__build_example_index(database_examples)
 
     def __get_names_from_string_list(self, strings: StringList) -> dict[str, str]:
         names: dict[str, Counter[str]] = {}
         for string in strings:
             if (
-                (
-                    string.status
-                    in [
-                        StringStatus.NoTranslationRequired,
-                        StringStatus.TranslationComplete,
-                    ]
-                    # the following is a workaround for base game strings as the Vanilla
-                    # database strings have no status
-                    # TODO: Remove when implementing issue #137
-                    or (
-                        string.status == StringStatus.NoneStatus
-                        and string.string is not None
-                    )
+                string.status
+                in [
+                    StringStatus.NoTranslationRequired,
+                    StringStatus.TranslationComplete,
+                ]
+                # the following is a workaround for base game strings as the Vanilla
+                # database strings have no status
+                # TODO: Remove when implementing issue #137
+                or (
+                    string.status == StringStatus.NoneStatus
+                    and string.string is not None
                 )
-                and string.is_name
-                and not string.original.islower()
-            ):
+            ) and TranslationGlossary.is_term_name(string):
                 original: str = remove_non_text(string.original)
-                if len(original) < TranslationGlossary.MIN_TERM_LENGTH or not (
-                    0 < len(get_words(original)) <= TranslationGlossary.MAX_TERM_WORDS
-                ):
-                    continue
-
                 counter: Counter[str] = names.setdefault(original, Counter())
                 counter.update([remove_non_text(not_none(string.string))])
 
         return {name: counter.most_common(1)[0][0] for name, counter in names.items()}
+
+    @staticmethod
+    def is_term_name(string: String) -> bool:
+        """
+        Checks if a string is a name suitable for a glossary term, regardless of its
+        status. Names that are entirely lowercase are ignored as they are usually common
+        words, as are names that are too short or consist of too many words.
+
+        Args:
+            string (String): The string to check.
+
+        Returns:
+            bool: If the string is a name suitable for a glossary term.
+        """
+
+        if not string.is_name or string.original.islower():
+            return False
+
+        original: str = remove_non_text(string.original)
+
+        return len(original) >= TranslationGlossary.MIN_TERM_LENGTH and (
+            0 < len(get_words(original)) <= TranslationGlossary.MAX_TERM_WORDS
+        )
+
+    def has_term(self, original: str) -> bool:
+        """
+        Checks if the database or the user-configured glossary already contain a term
+        with the specified original text, ignoring case. Terms of the currently edited
+        translation are not considered.
+
+        Args:
+            original (str): The original text of the term.
+
+        Returns:
+            bool: If a term with the original text already exists.
+        """
+
+        key: str = original.lower()
+        if key in self.__database_term_keys:
+            return True
+
+        return any(
+            user_original.lower() == key
+            for user_original in self.__translator_config.glossary
+        )
 
     def __get_examples_from_string_list(
         self, strings: StringList, source: TranslationGlossary.TermSource
