@@ -1796,7 +1796,7 @@ requires-dist = [
     { name = "mod-manager-lib", editable = "mod-manager-lib" },
     { name = "openai" },
     { name = "plyvel-next" },
-    { name = "pyside6", specifier = "==6.12.1" },
+    { name = "pyside6" },
     { name = "pytz" },
     { name = "pyuac" },
     { name = "pywin32" },
