@@ -27,6 +27,7 @@ from PySide6.QtWidgets import QApplication, QTreeWidget, QTreeWidgetItem
 from core.editor.models import EditorString
 from core.string.string_status import StringStatus
 from ui.string_list.columns import ID_FONT, MAX_STRING_LENGTH, SEPARATOR_FONT
+from ui.utilities.icon_provider import IconProvider
 
 from .string_item import StringItem
 
@@ -161,6 +162,50 @@ class StringsWidget(QTreeWidget):
             alignment_getter=lambda item: Qt.AlignmentFlag.AlignCenter,
         )
         """Column for the status of the string."""
+
+        Glossary = ColumnConfig[EditorString | ImmutableValue[Path]](
+            title_supplier=lambda: "",
+            header_tooltip_supplier=lambda: QApplication.translate(
+                "StringsWidget.Columns",
+                "Glossary term candidates that should be translated first",
+            ),
+            header_icon_supplier=lambda: IconProvider.get_qta_icon("mdi6.book-alphabet"),
+            display_text_getter=lambda item: (
+                str(item.term_candidate_usages)
+                if isinstance(item, EditorString)
+                and item.term_candidate_usages is not None
+                else ""
+            ),
+            sort_key_getter=lambda item: (
+                item.term_candidate_usages
+                if isinstance(item, EditorString)
+                and item.term_candidate_usages is not None
+                else -1
+            ),
+            tooltip_getter=lambda item: (
+                QApplication.translate(
+                    "StringsWidget.Columns",
+                    "Glossary term candidate - unfinished strings using it: {count}",
+                ).format(count=item.term_candidate_usages)
+                if isinstance(item, EditorString)
+                and item.term_candidate_usages is not None
+                else ""
+            ),
+            icon_getter=lambda item: (
+                IconProvider.get_qta_icon(
+                    "mdi6.book-alphabet", color=IconProvider.Color.Primary
+                )
+                if isinstance(item, EditorString)
+                and item.term_candidate_usages is not None
+                else None
+            ),
+            alignment_getter=lambda item: Qt.AlignmentFlag.AlignLeft,
+            initial_width=70,
+        )
+        """
+        Column for the number of unfinished strings that use the string, if it is a
+        glossary term candidate.
+        """
 
         Diagnostics = ColumnConfig[EditorString | ImmutableValue[Path]](
             title_supplier=lambda: QApplication.translate(

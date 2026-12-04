@@ -4,7 +4,7 @@ Copyright (c) Cutleast
 
 import logging
 import re
-from collections.abc import Mapping
+from collections.abc import Iterable, Iterator, Mapping
 from copy import copy
 from pathlib import Path
 from typing import Optional
@@ -69,6 +69,18 @@ class Editor(QObject):
     DIAGNOSTICS_STATUS: list[StringStatus] = [StringStatus.TranslationIncomplete]
     """List of string status, that qualify a string for diagnostics."""
 
+    UNFINISHED_STATUS: list[StringStatus] = [
+        StringStatus.TranslationRequired,
+        StringStatus.TranslationIncomplete,
+    ]
+    """
+    List of string status of unfinished strings, that qualify names as glossary term
+    candidates and count as their usages.
+    """
+
+    TERM_CANDIDATE_PROGRESS_INTERVAL: int = 500
+    """Number of strings after which the progress of collecting candidates is updated."""
+
     __language: GameLanguage
     __database: TranslationDatabase
     __translator_service: TranslatorService
@@ -79,6 +91,10 @@ class Editor(QObject):
     __strings: dict[Path, list[EditorString]]
 
     __changes_pending: bool
+
+    __term_candidates: dict[str, list[EditorString]]
+    __term_candidate_users: dict[str, list[EditorString]]
+    __term_candidate_names: ReferenceDict[EditorString, list[str]]
 
     log: logging.Logger = logging.getLogger("Editor")
 
@@ -125,6 +141,10 @@ class Editor(QObject):
             for mod_file_path, mod_file_strings in translation.strings.items()
         }
         self.__changes_pending = False
+
+        self.__term_candidates = {}
+        self.__term_candidate_users = {}
+        self.__term_candidate_names = ReferenceDict()
 
         self.__validator.word_added_to_user_dictionary.connect(
             self.__on_word_added_to_user_dict
@@ -217,7 +237,11 @@ class Editor(QObject):
             string.diagnostics = None
             self.__update_string_diagnostics(string)
 
-        self.strings_changed.emit(strings + self.__refresh_glossary_terms(strings))
+        self.strings_changed.emit(
+            strings
+            + self.__refresh_glossary_terms(strings)
+            + self.__update_term_candidates(strings)
+        )
         self.strings_modified.emit()
         self.log.info(f"Updated status for {len(strings)} string(s).")
 
@@ -269,7 +293,9 @@ class Editor(QObject):
             self.strings_modified.emit()
             self.log.info("API translation complete.")
 
-        affected_strings: list[EditorString] = self.__refresh_glossary_terms(strings)
+        affected_strings: list[EditorString] = self.__refresh_glossary_terms(
+            strings
+        ) + self.__update_term_candidates(strings)
         if affected_strings:
             self.strings_changed.emit(affected_strings)
 
@@ -375,7 +401,9 @@ class Editor(QObject):
             modified_string.diagnostics = None
             self.__update_string_diagnostics(modified_string)
 
-        modified_strings += self.__refresh_glossary_terms(modified_strings)
+        modified_strings += self.__refresh_glossary_terms(
+            modified_strings
+        ) + self.__update_term_candidates(modified_strings)
         self.strings_changed.emit(modified_strings)
         self.strings_modified.emit()
 
@@ -411,7 +439,9 @@ class Editor(QObject):
             modified_string.diagnostics = None
             self.__update_string_diagnostics(modified_string)
 
-        modified_strings += self.__refresh_glossary_terms(modified_strings)
+        modified_strings += self.__refresh_glossary_terms(
+            modified_strings
+        ) + self.__update_term_candidates(modified_strings)
         self.strings_changed.emit(modified_strings)
         self.strings_modified.emit()
 
@@ -445,7 +475,9 @@ class Editor(QObject):
                 modified_strings.append(string)
 
         self.strings_changed.emit(
-            modified_strings + self.__refresh_glossary_terms(modified_strings)
+            modified_strings
+            + self.__refresh_glossary_terms(modified_strings)
+            + self.__update_term_candidates(modified_strings)
         )
         self.strings_modified.emit()
         self.log.info("Regex applied.")
@@ -517,7 +549,9 @@ class Editor(QObject):
 
         if modified_strings:
             self.strings_changed.emit(
-                modified_strings + self.__refresh_glossary_terms(modified_strings)
+                modified_strings
+                + self.__refresh_glossary_terms(modified_strings)
+                + self.__update_term_candidates(modified_strings)
             )
             self.strings_modified.emit()
 
@@ -578,13 +612,18 @@ class Editor(QObject):
             string.string.status = StringStatus.TranslationRequired
             string.diagnostics = None
 
-        self.strings_changed.emit(strings + self.__refresh_glossary_terms(strings))
+        self.strings_changed.emit(
+            strings
+            + self.__refresh_glossary_terms(strings)
+            + self.__update_term_candidates(strings)
+        )
         self.strings_modified.emit()
         self.log.info("Strings reset.")
 
     def initialize(self, pdisplay: Optional[ProgressDisplay] = None) -> None:
         """
-        Builds the translation context and runs diagnostics on qualified strings.
+        Builds the translation context, collects the glossary term candidates and runs
+        diagnostics on qualified strings.
 
         Args:
             pdisplay (Optional[ProgressDisplay], optional):
@@ -592,6 +631,7 @@ class Editor(QObject):
         """
 
         self.build_string_context(pdisplay)
+        self.build_term_candidates(pdisplay)
         self.run_string_diagnostics(pdisplay)
 
     def build_string_context(self, pdisplay: Optional[ProgressDisplay] = None) -> None:
@@ -625,6 +665,162 @@ class Editor(QObject):
             self.strings_changed.emit(self.all_strings)
 
             self.log.info("Translation context complete.")
+
+    def build_term_candidates(self, pdisplay: Optional[ProgressDisplay] = None) -> None:
+        """
+        Collects the names without a glossary term and the strings containing them and
+        counts the unfinished usages of each unfinished name. As the original texts
+        never change, the collected names only have to be recounted when the status of
+        a string changes.
+
+        Args:
+            pdisplay (Optional[ProgressDisplay], optional):
+                Optional progress display. Defaults to None.
+        """
+
+        self.log.info("Collecting glossary term candidates...")
+
+        all_strings: list[EditorString] = self.all_strings
+        candidates: dict[str, list[EditorString]] = self.__collect_term_candidates(
+            all_strings
+        )
+        name_index: _NameIndex = Editor.__build_name_index(
+            [
+                remove_non_text(strings[0].string.original)
+                for strings in candidates.values()
+            ]
+        )
+
+        users: dict[str, list[EditorString]] = {}
+        candidate_names: ReferenceDict[EditorString, list[str]] = ReferenceDict()
+        try:
+            for index, string in enumerate(all_strings):
+                if pdisplay is not None and (
+                    index % Editor.TERM_CANDIDATE_PROGRESS_INTERVAL == 0
+                ):
+                    pdisplay.updateMainProgress(
+                        ProgressUpdate(
+                            status_text=self.tr(
+                                "Collecting glossary term candidates..."
+                            ),
+                            value=index,
+                            maximum=len(all_strings),
+                        )
+                    )
+
+                own_name: str = remove_non_text(string.string.original).lower()
+                names: list[str] = [
+                    name.lower() for name in Editor.__find_names(string, name_index)
+                ]
+                for name in names:
+                    if name != own_name:
+                        users.setdefault(name, []).append(string)
+
+                if own_name in candidates and own_name not in names:
+                    names.append(own_name)
+
+                if names:
+                    candidate_names[string] = names
+
+        except TaskCancelledError:
+            self.log.info("Cancelled collecting glossary term candidates.")
+            return
+
+        self.__term_candidates = candidates
+        self.__term_candidate_users = users
+        self.__term_candidate_names = candidate_names
+
+        changed_strings: list[EditorString] = self.__recount_term_candidates(candidates)
+        if changed_strings:
+            self.strings_changed.emit(changed_strings)
+
+        self.log.info(f"Collected {len(candidates)} glossary term candidate(s).")
+
+    def __collect_term_candidates(
+        self, strings: list[EditorString]
+    ) -> dict[str, list[EditorString]]:
+        """
+        Collects the strings that are names suitable for a glossary term that neither
+        the database nor the user-configured glossary contain yet, regardless of their
+        status.
+
+        Args:
+            strings (list[EditorString]): The strings to collect the names from.
+
+        Returns:
+            dict[str, list[EditorString]]: The strings by their lowercase name.
+        """
+
+        names: dict[str, list[EditorString]] = {}
+        for string in strings:
+            if TranslationGlossary.is_term_name(string.string):
+                name: str = remove_non_text(string.string.original)
+                names.setdefault(name.lower(), []).append(string)
+
+        return {
+            name: name_strings
+            for name, name_strings in names.items()
+            if not self.__context_builder.has_glossary_term(
+                remove_non_text(name_strings[0].string.original)
+            )
+        }
+
+    def __update_term_candidates(
+        self, modified_strings: list[EditorString]
+    ) -> list[EditorString]:
+        """
+        Recounts the usages of all glossary term candidates that the modified strings
+        contain or are, as their status may have changed.
+
+        Args:
+            modified_strings (list[EditorString]): The strings that were modified.
+
+        Returns:
+            list[EditorString]: The candidates whose usages changed.
+        """
+
+        names: set[str] = {
+            name
+            for string in modified_strings
+            for name in self.__term_candidate_names.get(string, [])
+        }
+
+        return self.__recount_term_candidates(names)
+
+    def __recount_term_candidates(self, names: Iterable[str]) -> list[EditorString]:
+        """
+        Recounts the unfinished usages of the glossary term candidates with the
+        specified names. Finished candidates get no usages as they are no longer
+        candidates.
+
+        Args:
+            names (Iterable[str]): The lowercase names of the candidates to recount.
+
+        Returns:
+            list[EditorString]: The candidates whose usages changed.
+        """
+
+        changed_strings: list[EditorString] = []
+        for name in names:
+            usages: int = len(
+                [
+                    string
+                    for string in self.__term_candidate_users.get(name, [])
+                    if string.string.status in Editor.UNFINISHED_STATUS
+                ]
+            )
+
+            for candidate in self.__term_candidates.get(name, []):
+                candidate_usages: Optional[int] = (
+                    usages
+                    if candidate.string.status in Editor.UNFINISHED_STATUS
+                    else None
+                )
+                if candidate.term_candidate_usages != candidate_usages:
+                    candidate.term_candidate_usages = candidate_usages
+                    changed_strings.append(candidate)
+
+        return changed_strings
 
     def run_string_diagnostics(self, pdisplay: Optional[ProgressDisplay] = None) -> None:
         """
@@ -806,6 +1002,22 @@ class Editor(QObject):
             bool: Whether the original text contains any of the names.
         """
 
+        return next(Editor.__find_names(string, name_index), None) is not None
+
+    @staticmethod
+    def __find_names(string: EditorString, name_index: _NameIndex) -> Iterator[str]:
+        """
+        Finds the indexed names that the original text of a string contains, using the
+        same matching as the translation glossary. Each name is found at most once.
+
+        Args:
+            string (EditorString): The string to search.
+            name_index (_NameIndex): The index of the names to search for.
+
+        Yields:
+            str: The names contained in the original text.
+        """
+
         search_text: str = plain_text(string.string.original.lower())
         text_keys: frozenset[str] = frozenset(
             normalize_word(word) for word in get_words(search_text)
@@ -817,9 +1029,7 @@ class Editor(QObject):
                     continue
 
                 if find_term(search_text, name, inflected=False) is not None:
-                    return True
-
-        return False
+                    yield name
 
     def __is_qualified_for_diagnostics(self, string: EditorString) -> bool:
         return (
