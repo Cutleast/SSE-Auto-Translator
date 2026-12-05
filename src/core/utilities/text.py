@@ -20,15 +20,27 @@ NON_TEXT_PATTERN: re.Pattern[str] = re.compile(r"[^\w\s'’-]|[\d_]")
 """Pattern for numbers and special characters that are not part of words."""
 
 PLACEHOLDER_PATTERN: re.Pattern[str] = re.compile(
-    # Tags like <Alias=Player>, <Global=X>, <mag>, <dur> or HTML markup in books.
-    r"<[^<>\n]+>"
+    # Markup with attributes and text replacement tags like <font face='...'>,
+    # <Alias=Player>, <Alias.ShortName=Player> or <Global=X>.
+    r"<[^<>\n]*=[^<>\n]*>"
+    # Markup like <p>, <br/>, </font> or <font face'...'> with malformed attributes.
+    r"|</?(?:a|b|br|div|font|hr|i|img|li|p|span|textformat|u|ul)(?:\s[^<>\n]*)?/?>"
+    # Text replacement tags without a value like <mag>, <BaseName> or <Alias.PronounObj>.
+    r"|<(?:area|basename|bribecost|crimegold|dur|mag|pagebreak)>"
+    r"|<\w+\.\w+>"
+    # Numeric values in descriptions like <25> or <50%>.
+    r"|<[+-]?\d+(?:\.\d+)?%?>"
     r"|\[pagebreak\]"
     # Format specifiers in interface strings like {0} or {}.
     r"|\{\d*\}"
     r"|%\d*(?:\.\d+)?[sdif]",
     re.IGNORECASE,
 )
-"""Pattern matching a single placeholder."""
+"""
+Pattern matching a single placeholder. Other text in angle brackets is displayed in-game,
+like stage directions in subtitles ("<Laughter>") or "<Missing Name>", and is therefore
+not considered a placeholder.
+"""
 
 FILE_PATH_PATTERN: re.Pattern[str] = re.compile(
     # Relative or absolute file paths like "meshes\armor\iron.nif" or "C:/Games/a.esp".

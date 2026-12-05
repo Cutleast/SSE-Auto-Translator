@@ -329,13 +329,25 @@ class TestText:
 
         # when
         placeholders: Occurrences = get_placeholders(
-            "<mag> for <dur>s, <mag> again [pagebreak] {0} {} %d %.2f %s"
+            "<mag> for <dur>s, <mag> again [pagebreak] {0} {} %d %.2f %s "
+            "<Alias.ShortName=Player> <BribeCost> <25%> <font color='#FF0000'></font> "
+            "<br/> <font face'$HandwrittenFont'> <pagebreak> <Alias.PronounObj> "
+            "<Laughter> <breathing hard>"
         )
 
         # then
         assert placeholders == {
             "<mag>": 2,
             "<dur>": 1,
+            "<Alias.ShortName=Player>": 1,
+            "<BribeCost>": 1,
+            "<25%>": 1,
+            "<font color='#FF0000'>": 1,
+            "</font>": 1,
+            "<br/>": 1,
+            "<font face'$HandwrittenFont'>": 1,
+            "<pagebreak>": 1,
+            "<Alias.PronounObj>": 1,
             "[pagebreak]": 1,
             "{0}": 1,
             "{}": 1,
@@ -356,10 +368,16 @@ class TestText:
             ("龙裔", True),
             ("WoollyRhino", True),
             ("A", True),
+            ("<Laughter>", True),
+            ("<NOT BOUND>", True),
+            ("<Missing Name>", True),
             ("...", False),
             ('<img src="example.png" />', False),
             ("<p>", False),
             ("<Alias=Player>", False),
+            ("<BaseName>", False),
+            ("<50%>", False),
+            ("</font><br/>", False),
             ("[pagebreak]", False),
             ("{0} %d", False),
             ("100", False),
