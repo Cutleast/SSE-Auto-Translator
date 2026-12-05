@@ -30,6 +30,31 @@ PLACEHOLDER_PATTERN: re.Pattern[str] = re.compile(
 )
 """Pattern matching a single placeholder."""
 
+FILE_PATH_PATTERN: re.Pattern[str] = re.compile(
+    # Relative or absolute file paths like "meshes\armor\iron.nif" or "C:/Games/a.esp".
+    r"\S*[\\/]\S*\.[^\W_]{1,5}"
+    # URLs like "https://www.nexusmods.com".
+    r"|[a-z][a-z\d+.-]*://\S+",
+    re.IGNORECASE,
+)
+"""Pattern matching a whole text that is a file path or URL without whitespace."""
+
+CHAR_WHITELIST: list[str] = [
+    "\n",
+    "\r",
+    "\t",
+    "\u200b",
+    "\xa0",
+    "\u3000",
+]
+"""Characters accepted in otherwise non-printable strings."""
+
+STRING_WHITELIST: list[str] = [
+    "WoollyRhino",
+    "CuSith",
+]
+"""Known displayed strings that resemble internal identifiers."""
+
 SENTENCE_END_CHARACTERS: str = ".!?:…"
 """Characters ending a sentence, so that the following word starts a new one."""
 
@@ -360,3 +385,134 @@ def get_placeholders(text: str) -> Occurrences:
     """
 
     return dict(Counter(PLACEHOLDER_PATTERN.findall(text)))
+
+
+def remove_placeholders(text: str) -> str:
+    """
+    Removes all placeholders and markup tags from a text and strips the result. In
+    contrast to `plain_text`, text in square and curly brackets is kept, unless it is a
+    known placeholder, as it may be displayed to users, like "[Locked]".
+
+    Args:
+        text (str): The text to clean.
+
+    Returns:
+        str: The text without placeholders.
+    """
+
+    return PLACEHOLDER_PATTERN.sub(" ", text).strip()
+
+
+def has_words(text: str) -> bool:
+    """
+    Checks whether a text contains at least one natural-language word.
+
+    Args:
+        text (str): The text to check.
+
+    Returns:
+        bool: Whether the text contains a word.
+    """
+
+    return WORD_PATTERN.search(text) is not None
+
+
+def is_printable(text: str) -> bool:
+    """
+    Checks whether a text consists only of printable or whitelisted characters, like
+    line breaks or non-breaking spaces.
+
+    Args:
+        text (str): The text to check.
+
+    Returns:
+        bool: Whether all characters of the text are printable.
+    """
+
+    # Fully printable texts are accepted without checking each character in Python.
+    return text.isprintable() or all(
+        char.isprintable() or char in CHAR_WHITELIST for char in text
+    )
+
+
+def is_camel_case(text: str) -> bool:
+    """
+    Checks whether a text is camelCase or PascalCase without spaces.
+
+    Args:
+        text (str): Text to check.
+
+    Returns:
+        bool: Whether the text resembles camelCase or PascalCase.
+    """
+
+    if len(text) < 3:
+        return False
+
+    # The C-level checks run first so that most texts never reach the generator.
+    return (
+        text.isalnum()
+        and not text.isupper()
+        and any(char.isupper() and char.isalpha() for char in text[2:])
+    )
+
+
+def is_snake_case(text: str) -> bool:
+    """
+    Checks whether a text is snake_case without spaces.
+
+    Args:
+        text (str): Text to check.
+
+    Returns:
+        bool: Whether the text resembles snake_case.
+    """
+
+    return not any(char.isspace() for char in text) and "_" in text
+
+
+def is_file_path(text: str) -> bool:
+    """
+    Checks whether a text is a file path or URL without whitespace.
+
+    Args:
+        text (str): Text to check.
+
+    Returns:
+        bool: Whether the text resembles a file path or URL.
+    """
+
+    return FILE_PATH_PATTERN.fullmatch(text) is not None
+
+
+def requires_translation(text: str) -> bool:
+    """
+    Checks whether a text likely contains plain text that is displayed to users and
+    therefore requires translation. Texts that consist only of placeholders, markup,
+    numbers and punctuation (like "..." or '<img src="example.png" />') or that resemble
+    internal identifiers, file paths or URLs do not require translation.
+
+    Args:
+        text (str): Text to check.
+
+    Returns:
+        bool: Whether the text is likely to require translation.
+    """
+
+    if text in STRING_WHITELIST:
+        return True
+
+    if not is_printable(text):
+        return False
+
+    # Placeholders like "<Alias=Player>" or HTML tags are not checked, so that their
+    # contents are neither mistaken for words nor for identifiers.
+    remaining_text: str = remove_placeholders(text)
+    if not has_words(remaining_text):
+        return False
+
+    return not (
+        is_camel_case(remaining_text)
+        or is_snake_case(remaining_text)
+        or is_file_path(remaining_text)
+    )

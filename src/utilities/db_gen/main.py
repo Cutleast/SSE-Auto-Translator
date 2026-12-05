@@ -16,7 +16,9 @@ from sse_bsa import BSAArchive
 from core.file_source.file_source_factory import FileSourceFactory
 from core.file_types.plugin.file import ExternalStringId, PluginFile
 from core.file_types.plugin.string import PluginString
+from core.string.string_status import StringStatus
 from core.utilities.constants import BASE_GAME_PLUGINS
+from core.utilities.text import requires_translation
 from utilities.utility import Utility
 
 
@@ -281,12 +283,19 @@ class DbGen(Utility):
                     )
                     continue
 
+                original: str = original_string_table[string_id]
+                status: StringStatus = (
+                    StringStatus.TranslationComplete
+                    if requires_translation(original)
+                    else StringStatus.NoTranslationRequired
+                )
                 for string in references:
                     string_data: dict[str, Optional[str | int]] = string.model_dump(
                         mode="json", exclude={"status"}, exclude_defaults=True
                     )
-                    string_data["original"] = original_string_table[string_id]
+                    string_data["original"] = original
                     string_data["string"] = translated_string_table[string_id]
+                    string_data["status"] = status.name
                     plugin_strings.append(string_data)
 
             if plugin_strings:

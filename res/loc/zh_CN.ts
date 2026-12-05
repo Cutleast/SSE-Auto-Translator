@@ -2100,32 +2100,32 @@ Click on &quot;Show details&quot; to view used filter.</source>
 <context>
     <name>ModInstanceWidget</name>
     <message>
-        <location filename="src/ui/main_page/mod_instance/mod_instance.py" line="472"/>
+        <location filename="src/ui/main_page/mod_instance/mod_instance.py" line="470"/>
         <source>Creating translations for mods...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/ui/main_page/mod_instance/mod_instance.py" line="482"/>
+        <location filename="src/ui/main_page/mod_instance/mod_instance.py" line="480"/>
         <source>Creating translation for mod &apos;{mod}&apos;...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/ui/main_page/mod_instance/mod_instance.py" line="512"/>
+        <location filename="src/ui/main_page/mod_instance/mod_instance.py" line="510"/>
         <source>Creating translation for mod file &apos;{modfile}&apos;...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/ui/main_page/mod_instance/mod_instance.py" line="554"/>
+        <location filename="src/ui/main_page/mod_instance/mod_instance.py" line="552"/>
         <source>Importing installed translation...</source>
         <translation>正在导入已安装的翻译...</translation>
     </message>
     <message>
-        <location filename="src/ui/main_page/mod_instance/mod_instance.py" line="589"/>
+        <location filename="src/ui/main_page/mod_instance/mod_instance.py" line="587"/>
         <source>Success!</source>
         <translation>成功！</translation>
     </message>
     <message>
-        <location filename="src/ui/main_page/mod_instance/mod_instance.py" line="591"/>
+        <location filename="src/ui/main_page/mod_instance/mod_instance.py" line="589"/>
         <source>Translation successfully imported into database.</source>
         <translation>翻译文件已成功导入数据库。</translation>
     </message>
