@@ -133,12 +133,15 @@ Use the glossary or the instructions to correct them.
 * Dialogues and in-lore texts (e.g. books, letters, etc.) use the capitalized polite form _Ihr_ / _Euch_ / _Euer_.
 Everything else mostly uses the lowercase direct "du" form.
 Mention the capitalization in instructions, otherwise LLMs often use the plural _ihr_ / _euch_.
+* Compound terms should preferably be written as a single word rather than being joined by a hyphen.
+Example: `Kampfgeborener` instead of `Kampf-Geborener` for `Battle-Born`
 
 To apply these two tips to all translations, append a rule like this to the end of the _System prompt_ in the translator settings:
 
 [source,text]
 ----
 - Dialogues and in-lore texts (e.g. books, letters) use the capitalized polite form "Ihr", "Euch", "Euer" and "Eure", never with "du" or the lowercase plural "ihr" / "euch". Everything else that is displayed in a UI to the player, incl. message boxes or quest objectives uses the lowercased "du" form.
+- Compound terms should preferably be written as a single word rather than being joined by a hyphen. Example: "Kampfgeborener" instead of "Kampf-Geborener" for "Battle-Born"
 ----
 --
 ====
