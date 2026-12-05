@@ -13,7 +13,7 @@ from cutleast_core_lib.ui.widgets.enum_dropdown import EnumDropdown
 from mod_manager_lib.ui.instance_selector.instance_selector_widget import (
     InstanceSelectorWidget,
 )
-from PySide6.QtWidgets import QCheckBox, QLabel, QLineEdit
+from PySide6.QtWidgets import QCheckBox, QLabel, QPushButton
 from pytestqt.qtbot import QtBot
 
 from core.config.user_config import UserConfig
@@ -38,7 +38,12 @@ class TestUserSettings(BaseTest):
         "source_box",
         EnumDropdown[ProviderPreference],
     )
-    API_KEY_ENTRY: tuple[str, type[QLineEdit]] = "api_key_entry", QLineEdit
+    USE_NEXUS_BOX: tuple[str, type[QCheckBox]] = "use_nexus_box", QCheckBox
+    NEXUS_LOGIN_ROW_LABEL: tuple[str, type[QLabel]] = "nexus_login_row_label", QLabel
+    NEXUS_LOGIN_BUTTON: tuple[str, type[QPushButton]] = (
+        "nexus_login_button",
+        QPushButton,
+    )
     MASTERLIST_BOX: tuple[str, type[QCheckBox]] = "masterlist_box", QCheckBox
 
     MODINSTANCE_SELECTOR: tuple[str, type[InstanceSelectorWidget]] = (
@@ -92,8 +97,11 @@ class TestUserSettings(BaseTest):
         source_box: EnumDropdown[ProviderPreference] = Utils.get_private_field(
             user_settings, *TestUserSettings.SOURCE_BOX
         )
-        api_key_entry: QLineEdit = Utils.get_private_field(
-            user_settings, *TestUserSettings.API_KEY_ENTRY
+        use_nexus_box: QCheckBox = Utils.get_private_field(
+            user_settings, *TestUserSettings.USE_NEXUS_BOX
+        )
+        nexus_login_button: QPushButton = Utils.get_private_field(
+            user_settings, *TestUserSettings.NEXUS_LOGIN_BUTTON
         )
         masterlist_box: QCheckBox = Utils.get_private_field(
             user_settings, *TestUserSettings.MASTERLIST_BOX
@@ -104,7 +112,8 @@ class TestUserSettings(BaseTest):
         assert source_label.isEnabled() == (user_config.language == GameLanguage.French)
         assert source_box.isEnabled() == (user_config.language == GameLanguage.French)
         assert source_box.getCurrentValue() == user_config.provider_preference
-        assert api_key_entry.text() == user_config.api_key
+        assert use_nexus_box.isChecked() == user_config.use_nexus_mods
+        assert nexus_login_button.isEnabled() == user_config.use_nexus_mods
         assert masterlist_box.isChecked() == user_config.use_masterlist
 
     def test_apply(
@@ -124,23 +133,103 @@ class TestUserSettings(BaseTest):
         # then
         assert user_config == old_config
 
-    def test_validate_raises_for_missing_nexus_api_key(
+    def test_validate_raises_for_missing_nexus_login(
         self, user_settings: UserSettings
     ) -> None:
         """
-        Tests that `validate` requires an API key when Nexus Mods is enabled.
+        Tests that `validate` requires a login when Nexus Mods is enabled.
         """
 
         # given
         source_box: EnumDropdown[ProviderPreference] = Utils.get_private_field(
             user_settings, *TestUserSettings.SOURCE_BOX
         )
-        api_key_entry: QLineEdit = Utils.get_private_field(
-            user_settings, *TestUserSettings.API_KEY_ENTRY
+        use_nexus_box: QCheckBox = Utils.get_private_field(
+            user_settings, *TestUserSettings.USE_NEXUS_BOX
         )
         source_box.setCurrentValue(ProviderPreference.OnlyNexusMods)
-        api_key_entry.setText("   ")
+        use_nexus_box.setChecked(True)
 
         # when / then
-        with pytest.raises(ConfigValidationError, match="API key is required"):
+        with pytest.raises(ConfigValidationError, match="login to Nexus Mods"):
             user_settings.validate()
+
+    def test_validate_accepts_disabled_nexus_mods(
+        self, user_settings: UserSettings
+    ) -> None:
+        """
+        Tests that `validate` does not require a login when Nexus Mods is disabled.
+        """
+
+        # given
+        source_box: EnumDropdown[ProviderPreference] = Utils.get_private_field(
+            user_settings, *TestUserSettings.SOURCE_BOX
+        )
+        use_nexus_box: QCheckBox = Utils.get_private_field(
+            user_settings, *TestUserSettings.USE_NEXUS_BOX
+        )
+        source_box.setCurrentValue(ProviderPreference.OnlyNexusMods)
+        use_nexus_box.setChecked(False)
+
+        # when
+        user_settings.validate()
+
+        # then
+        assert not use_nexus_box.isChecked()
+
+    def test_apply_clears_credentials_when_nexus_mods_disabled(
+        self, tmp_path: Path, qtbot: QtBot
+    ) -> None:
+        """
+        Tests that `apply` removes the Nexus Mods credentials when Nexus Mods is
+        disabled.
+        """
+
+        # given
+        user_config: UserConfig = DataFactory.user_config(use_nexus_mods=True)
+        user_config.api_key = "key"
+        user_config.nexus_website_session = "session"
+        user_config_manager: ConfigManager[UserConfig] = DataFactory.config_manager(
+            user_config, tmp_path
+        )
+        user_settings = UserSettings(user_config_manager)
+        qtbot.addWidget(user_settings)
+        use_nexus_box: QCheckBox = Utils.get_private_field(
+            user_settings, *TestUserSettings.USE_NEXUS_BOX
+        )
+        use_nexus_box.setChecked(False)
+
+        # when
+        user_settings.apply()
+
+        # then
+        assert not user_config_manager.config.use_nexus_mods
+        assert user_config_manager.config.api_key is None
+        assert user_config_manager.config.nexus_website_session is None
+
+    @pytest.mark.parametrize("use_nexus_mods", [True, False])
+    def test_nexus_login_enabled_state(
+        self, user_settings: UserSettings, use_nexus_mods: bool
+    ) -> None:
+        """
+        Tests that the Nexus Mods login row follows the state of the checkbox.
+        """
+
+        # given
+        use_nexus_box: QCheckBox = Utils.get_private_field(
+            user_settings, *TestUserSettings.USE_NEXUS_BOX
+        )
+        nexus_login_row_label: QLabel = Utils.get_private_field(
+            user_settings, *TestUserSettings.NEXUS_LOGIN_ROW_LABEL
+        )
+        nexus_login_button: QPushButton = Utils.get_private_field(
+            user_settings, *TestUserSettings.NEXUS_LOGIN_BUTTON
+        )
+        use_nexus_box.setChecked(not use_nexus_mods)
+
+        # when
+        use_nexus_box.setChecked(use_nexus_mods)
+
+        # then
+        assert nexus_login_row_label.isEnabled() == use_nexus_mods
+        assert nexus_login_button.isEnabled() == use_nexus_mods

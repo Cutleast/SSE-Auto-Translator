@@ -74,6 +74,16 @@ class TranslationProvider:
 
         return self.__provider_manager.is_source_available(source)
 
+    def remove_source(self, source: Source) -> None:
+        """
+        Removes the translation provider of a source, making the source unavailable.
+
+        Args:
+            source (Source): Source of the provider to remove.
+        """
+
+        self.__provider_manager.remove_provider(source)
+
     def direct_downloads_possible(self, source: Optional[Source] = None) -> bool:
         """
         Checks if direct downloads are possible for Nexus Mods API.
@@ -226,6 +236,13 @@ class TranslationProvider:
                 masterlist_mod_id: int = target.mod_id
                 masterlist_file_id: Optional[int] = target.file_id
                 masterlist_source: Source = target.source
+
+                if not self.is_source_available(masterlist_source):
+                    self.log.debug(
+                        f"Skipped masterlist route to unavailable source "
+                        f"'{masterlist_source}'."
+                    )
+                    continue
 
                 available_translations.setdefault(masterlist_source, []).append(
                     NxmModId(mod_id=masterlist_mod_id, file_id=masterlist_file_id)

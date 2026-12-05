@@ -20,13 +20,14 @@ from .page import Page
 
 class SetupPage(Page):
     """
-    Second page. For setting up game language and API Key.
+    Second page. For setting up game language and the optional Nexus Mods login.
     """
 
     __lang_dropdown: EnumPlaceholderDropdown[GameLanguage]
     __source_label: QLabel
     __source_dropdown: EnumPlaceholderDropdown[ProviderPreference]
     __masterlist_box: QCheckBox
+    __use_nexus_box: QCheckBox
     __api_setup: ApiSetup
 
     @override
@@ -68,18 +69,28 @@ class SetupPage(Page):
         self.__masterlist_box.setChecked(True)
         translation_vlayout.addWidget(self.__masterlist_box)
 
-        # API Setup Widget
-        api_groupbox = QGroupBox(self.tr("Nexus Mods API key"))
+        # Nexus Mods login
+        api_groupbox = QGroupBox(self.tr("Nexus Mods"))
         self._vlayout.addWidget(api_groupbox)
         api_vlayout = QVBoxLayout()
         api_groupbox.setLayout(api_vlayout)
+        self.__use_nexus_box = QCheckBox(
+            self.tr(
+                "Use Nexus Mods for online features (scanning and downloading "
+                "translations)"
+            )
+        )
+        self.__use_nexus_box.setChecked(True)
+        api_vlayout.addWidget(self.__use_nexus_box)
         self.__api_setup = ApiSetup()
         api_vlayout.addWidget(self.__api_setup)
+        self.__use_nexus_box.toggled.connect(self.__api_setup.setEnabled)
 
         self._vlayout.addStretch()
 
         self.__lang_dropdown.currentTextChanged.connect(lambda _: self._validate())
         self.__api_setup.valid_signal.connect(lambda _: self._validate())
+        self.__use_nexus_box.toggled.connect(lambda _: self._validate())
 
         # Preselect system language if supported
         system_lang: Optional[str] = LocalisationUtils.detect_preferred_lang()
@@ -113,14 +124,15 @@ class SetupPage(Page):
         self.valid_signal.emit(
             self.__lang_dropdown.getCurrentValue() is not None
             and self.__source_dropdown.getCurrentValue() is not None
-            and self.__api_setup.is_valid
+            and (not self.__use_nexus_box.isChecked() or self.__api_setup.is_valid)
         )
 
     @override
     def apply(self, config: UserConfig) -> None:
         lang: Optional[GameLanguage] = self.__lang_dropdown.getCurrentValue()
         source: Optional[ProviderPreference] = self.__source_dropdown.getCurrentValue()
-        if self.__api_setup.api_key is None:
+        use_nexus_mods: bool = self.__use_nexus_box.isChecked()
+        if use_nexus_mods and self.__api_setup.api_key is None:
             raise ValueError("API key is required!")
         elif lang is None:
             raise ValueError("Language is required!")
@@ -129,6 +141,12 @@ class SetupPage(Page):
 
         config.language = lang
         config.provider_preference = source
-        config.api_key = self.__api_setup.api_key
-        config.nexus_website_session = self.__api_setup.website_session
+        config.use_nexus_mods = use_nexus_mods
+        if use_nexus_mods:
+            config.api_key = self.__api_setup.api_key
+            config.nexus_website_session = self.__api_setup.website_session
+        else:
+            config.api_key = None
+            config.nexus_website_session = None
+
         config.use_masterlist = self.__masterlist_box.isChecked()

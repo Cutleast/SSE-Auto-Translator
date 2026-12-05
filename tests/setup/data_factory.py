@@ -270,19 +270,24 @@ class DataFactory:
         return Masterlist(entries={})
 
     @staticmethod
-    def user_config(language: GameLanguage = GameLanguage.German) -> UserConfig:
+    def user_config(
+        language: GameLanguage = GameLanguage.German, use_nexus_mods: bool = False
+    ) -> UserConfig:
         """
         Creates a user configuration.
 
         Args:
             language (GameLanguage, optional):
                 The game language. Defaults to GameLanguage.German.
+            use_nexus_mods (bool, optional):
+                Whether Nexus Mods is enabled. Defaults to False to avoid online
+                requests in tests.
 
         Returns:
             UserConfig: The created user configuration.
         """
 
-        return UserConfig(language=language, api_key="")
+        return UserConfig(language=language, use_nexus_mods=use_nexus_mods)
 
     @staticmethod
     def config_manager(config: _C, folder: Path) -> ConfigManager[_C]:

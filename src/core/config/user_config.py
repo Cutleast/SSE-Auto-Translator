@@ -9,7 +9,7 @@ from mod_manager_lib.core.mod_manager.modorganizer.instance_info import (
     MO2InstanceInfo,
 )
 from mod_manager_lib.core.mod_manager.vortex.profile_info import ProfileInfo
-from pydantic import Field
+from pydantic import Field, field_validator
 
 from core.translation_provider.provider_preference import ProviderPreference
 from core.utilities.game_language import GameLanguage
@@ -23,8 +23,13 @@ class UserConfig(BaseConfig):
     language: GameLanguage
     """Target language of the game."""
 
-    api_key: Annotated[str, BaseConfig.PropertyMarker.ExcludeFromLogging]
-    """API key for Nexus Mods."""
+    use_nexus_mods: bool = True
+    """Whether Nexus Mods is used for online features like scanning and downloading."""
+
+    api_key: Annotated[Optional[str], BaseConfig.PropertyMarker.ExcludeFromLogging] = (
+        None
+    )
+    """API key for Nexus Mods or None if the user is not logged in."""
 
     nexus_website_session: Annotated[
         Optional[str], BaseConfig.PropertyMarker.ExcludeFromLogging
@@ -56,6 +61,24 @@ class UserConfig(BaseConfig):
     parse_bsa_archives: bool = True
     """Whether to parse the BSA archives of a modlist."""
 
+    @field_validator("api_key", mode="before")
+    @classmethod
+    def _empty_api_key_to_none(cls, value: object) -> object:
+        """
+        Converts empty API keys from older configurations to None.
+
+        Args:
+            value (object): The raw value of the field.
+
+        Returns:
+            object: None if the value is an empty string, otherwise the unchanged value.
+        """
+
+        if isinstance(value, str) and not value.strip():
+            return None
+
+        return value
+
     @staticmethod
     def create() -> UserConfig:
         """
@@ -66,7 +89,7 @@ class UserConfig(BaseConfig):
             UserConfig: The created user config
         """
 
-        return UserConfig(language=GameLanguage.German, api_key="")
+        return UserConfig(language=GameLanguage.German)
 
     @override
     @staticmethod

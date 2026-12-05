@@ -49,7 +49,7 @@ class TestDownloadsTab(BaseTest):
         """
 
         # given
-        user_config: UserConfig = DataFactory.user_config()
+        user_config: UserConfig = DataFactory.user_config(use_nexus_mods=True)
         user_config.provider_preference = ProviderPreference.OnlyNexusMods
         mocker.patch(
             "core.translation_provider.provider_manager.NexusModsApi",

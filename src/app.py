@@ -32,6 +32,8 @@ from core.config.app_config import AppConfig
 from core.config.user_config import UserConfig
 from core.translation_provider.nm_api.nm_api import NexusModsApi
 from core.translation_provider.nm_api.nxm_handler import NXMHandler
+from core.translation_provider.provider import TranslationProvider
+from core.translation_provider.source import Source
 from core.user_data.user_data import UserData
 from core.user_data.user_data_service import UserDataService
 from core.utilities.localisation import Language
@@ -194,8 +196,7 @@ class App(BaseApp, Singleton):
         self.__component_provider = ComponentProvider(app_config, self.__user_data)
         self.__component_provider.initialize_components()
 
-        if not self.__check_nm_api_key(self.__user_data.user_config_manager):
-            return False
+        self.__check_nm_api_key(self.__user_data.user_config_manager)
 
         main_window: MainWindow = cast(MainWindow, self.main_window)
         main_window.initialize(
@@ -216,16 +217,19 @@ class App(BaseApp, Singleton):
         self.detect_path_limit()
         return True
 
-    def __check_nm_api_key(self, user_config_manager: ConfigManager[UserConfig]) -> bool:
+    def __check_nm_api_key(self, user_config_manager: ConfigManager[UserConfig]) -> None:
         if self.__component_provider is None:
             raise ValueError("Component provider is not initialized.")
 
         user_config: UserConfig = user_config_manager.config
+        provider: TranslationProvider = self.__component_provider.get_provider()
+
+        if not user_config.use_nexus_mods:
+            self.log.info("Nexus Mods is disabled by the user.")
+            return
 
         try:
-            nm_api: NexusModsApi = self.__component_provider.get_provider().get_provider(
-                NexusModsApi
-            )
+            nm_api: NexusModsApi = provider.get_provider(NexusModsApi)
         except ValueError:
             self.log.warning("No Nexus Mods API available.")
 
@@ -239,24 +243,23 @@ class App(BaseApp, Singleton):
                     ),
                 )
             )
-        else:
-            if not user_config.nexus_website_session:
-                self.log.info(
-                    "Nexus Mods website session missing; browser login required."
-                )
-                return self.__run_nm_api_key_setup(nm_api, user_config_manager)
-            elif not nm_api.has_website_session():
-                self.log.info(
-                    "Nexus Mods website session expired; browser login required."
-                )
-                return self.__run_nm_api_key_setup(nm_api, user_config_manager)
+            return
 
-            nm_api_valid: bool = nm_api.is_api_key_valid(user_config.api_key)
+        login_required: bool = False
+        if not user_config.api_key or not user_config.nexus_website_session:
+            self.log.info("Nexus Mods login missing; browser login required.")
+            login_required = True
+        elif not nm_api.has_website_session():
+            self.log.info("Nexus Mods website session expired; browser login required.")
+            login_required = True
+        elif not nm_api.is_api_key_valid(user_config.api_key):
+            self.log.info("Nexus Mods API key invalid; browser login required.")
+            login_required = True
 
-            if not nm_api_valid:
-                return self.__run_nm_api_key_setup(nm_api, user_config_manager)
-
-        return True
+        if login_required and not self.__run_nm_api_key_setup(
+            nm_api, user_config_manager
+        ):
+            self.__disable_nexus_mods(provider, user_config_manager)
 
     def __run_nm_api_key_setup(
         self, nm_api: NexusModsApi, user_config_manager: ConfigManager[UserConfig]
@@ -290,11 +293,38 @@ class App(BaseApp, Singleton):
                 user_config.nexus_website_session = website_session
             user_config_manager.save()
 
-            nm_api.set_api_key(user_config.api_key)
-            nm_api.set_website_session(user_config.nexus_website_session)
+            nm_api.set_api_key(api_key)
+            nm_api.set_website_session(website_session)
             return True
         finally:
             dialog.deleteLater()
+
+    def __disable_nexus_mods(
+        self,
+        provider: TranslationProvider,
+        user_config_manager: ConfigManager[UserConfig],
+    ) -> None:
+        self.log.info("Nexus Mods login declined; disabling Nexus Mods.")
+
+        user_config: UserConfig = user_config_manager.config
+        with user_config_manager.edit():
+            user_config.use_nexus_mods = False
+            user_config.api_key = None
+            user_config.nexus_website_session = None
+        user_config_manager.save()
+
+        provider.remove_source(Source.NexusMods)
+
+        AlertManager.get().add_alert(
+            Alert(
+                severity=Alert.Severity.Warning,
+                title=self.tr("Nexus Mods disabled"),
+                summary=self.tr(
+                    "The login to Nexus Mods was cancelled, so Nexus Mods has been "
+                    "disabled. You can enable it again in the user settings."
+                ),
+            )
+        )
 
     def detect_path_limit(self) -> None:
         """

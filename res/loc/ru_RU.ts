@@ -151,96 +151,58 @@
 <context>
     <name>ApiSetup</name>
     <message>
-        <location filename="src/ui/widgets/api_setup.py" line="51"/>
-        <source>In order to get translations from Nexus Mods this tool needs access to the Nexus Mods API. You can setup access by two methods: insert API key manually or via SSO (Single-Sign-On).</source>
+        <location filename="src/ui/widgets/api_setup.py" line="69"/>
+        <source>In order to get translations from Nexus Mods this tool needs access to the Nexus Mods API and website. Login to Nexus Mods via your browser to grant access.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/ui/widgets/api_setup.py" line="70"/>
+        <location filename="src/ui/widgets/api_setup.py" line="80"/>
         <source>Click here to login to Nexus Mods via browser</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/ui/widgets/api_setup.py" line="92"/>
-        <source>Single-Sign-On (browser)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="src/ui/widgets/api_setup.py" line="100"/>
-        <source>Insert your API key</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="src/ui/widgets/api_setup.py" line="104"/>
-        <source>Check API key</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="src/ui/widgets/api_setup.py" line="118"/>
-        <source>API key is valid!</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="src/ui/widgets/api_setup.py" line="123"/>
-        <source>API key is invalid!</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="src/ui/widgets/api_setup.py" line="85"/>
+        <location filename="src/ui/widgets/api_setup.py" line="102"/>
         <source>Successfully logged into Nexus Mods</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="src/ui/widgets/api_setup.py" line="127"/>
-        <source>Manual Setup</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>ApiSetupDialog</name>
-    <message>
-        <location filename="src/ui/widgets/api_setup_dialog.py" line="26"/>
-        <source>Setup Nexus Mods API key...</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="src/ui/widgets/api_setup_dialog.py" line="53"/>
-        <source>Save</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="src/ui/widgets/api_setup_dialog.py" line="58"/>
-        <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>App</name>
     <message>
-        <location filename="src/app.py" line="235"/>
+        <location filename="src/app.py" line="253"/>
         <source>No Nexus Mods API available</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/app.py" line="237"/>
+        <location filename="src/app.py" line="255"/>
         <source>No Nexus Mods API is available. Online features might be limited.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/app.py" line="311"/>
-        <location filename="src/app.py" line="330"/>
+        <location filename="src/app.py" line="345"/>
+        <source>Nexus Mods disabled</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="src/app.py" line="347"/>
+        <source>The login to Nexus Mods was cancelled, so Nexus Mods has been disabled. You can enable it again in the user settings.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="src/app.py" line="365"/>
+        <location filename="src/app.py" line="384"/>
         <source>Path Limit Enabled</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/app.py" line="313"/>
+        <location filename="src/app.py" line="367"/>
         <source>The NTFS path length limit is enabled and paths longer than 255 characters will cause issues. Would you like to disable it now (admin rights may be required)? A reboot is required for this to take effect.
 
 You can always disable it later under Help &gt; Fix Windows Path Limit.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/app.py" line="332"/>
+        <location filename="src/app.py" line="386"/>
         <source>The NTFS path length limit is enabled and paths longer than 255 characters will cause issues. Would you like to disable it now (admin rights may be required)? A reboot is required for this to take effect.
 
 You can disable it under Help &gt; Fix Windows Path Limit.</source>
@@ -3136,37 +3098,42 @@ Click on &quot;Show details&quot; to view used filter.</source>
 <context>
     <name>SetupPage</name>
     <message>
-        <location filename="src/ui/startup_dialog/setup_page.py" line="34"/>
+        <location filename="src/ui/startup_dialog/setup_page.py" line="35"/>
         <source>Translations</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/ui/startup_dialog/setup_page.py" line="43"/>
+        <location filename="src/ui/startup_dialog/setup_page.py" line="44"/>
         <source>Game language</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/ui/startup_dialog/setup_page.py" line="53"/>
+        <location filename="src/ui/startup_dialog/setup_page.py" line="54"/>
         <source>Translation source</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/ui/startup_dialog/setup_page.py" line="66"/>
+        <location filename="src/ui/startup_dialog/setup_page.py" line="67"/>
         <source>Use global masterlist from GitHub repository (recommended)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/ui/startup_dialog/setup_page.py" line="72"/>
-        <source>Nexus Mods API key</source>
+        <location filename="src/ui/startup_dialog/setup_page.py" line="73"/>
+        <source>Nexus Mods</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/ui/startup_dialog/setup_page.py" line="91"/>
+        <location filename="src/ui/startup_dialog/setup_page.py" line="79"/>
+        <source>Use Nexus Mods for online features (scanning and downloading translations)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="src/ui/startup_dialog/setup_page.py" line="102"/>
         <source>Initial Setup</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/ui/startup_dialog/setup_page.py" line="96"/>
+        <location filename="src/ui/startup_dialog/setup_page.py" line="107"/>
         <source>On this page you configure what translations to download from where for which language.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4671,58 +4638,73 @@ F4: Reset string</source>
 <context>
     <name>UserSettings</name>
     <message>
-        <location filename="src/ui/settings/user_settings.py" line="78"/>
+        <location filename="src/ui/settings/user_settings.py" line="82"/>
         <source>Translations</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/ui/settings/user_settings.py" line="119"/>
-        <source>Nexus Mods API Key</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="src/ui/settings/user_settings.py" line="90"/>
+        <location filename="src/ui/settings/user_settings.py" line="94"/>
         <source>Game language</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/ui/settings/user_settings.py" line="92"/>
+        <location filename="src/ui/settings/user_settings.py" line="96"/>
         <source>Translation source</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="src/ui/settings/user_settings.py" line="116"/>
-        <source>Start API setup...</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="src/ui/settings/user_settings.py" line="123"/>
         <source>Use global masterlist from GitHub repository (recommended)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/ui/settings/user_settings.py" line="129"/>
+        <location filename="src/ui/settings/user_settings.py" line="122"/>
         <source>Open masterlist (in browser)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/ui/settings/user_settings.py" line="134"/>
+        <location filename="src/ui/settings/user_settings.py" line="127"/>
         <source>Open translation author blacklist...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/ui/settings/user_settings.py" line="140"/>
+        <location filename="src/ui/settings/user_settings.py" line="142"/>
+        <source>Use Nexus Mods for online features (scanning and downloading translations)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="src/ui/settings/user_settings.py" line="159"/>
+        <source>Login to Nexus Mods...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="src/ui/settings/user_settings.py" line="162"/>
+        <source>Nexus Mods login</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="src/ui/settings/user_settings.py" line="178"/>
+        <source>Logged in</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="src/ui/settings/user_settings.py" line="180"/>
+        <source>Not logged in</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="src/ui/settings/user_settings.py" line="193"/>
         <source>Modlist</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/ui/settings/user_settings.py" line="154"/>
+        <location filename="src/ui/settings/user_settings.py" line="207"/>
         <source>Parse BSA archives (This may slow down app startup depending on the size of your modlist!)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/ui/settings/user_settings.py" line="209"/>
-        <source>An API key is required for downloading translations from Nexus Mods!</source>
+        <location filename="src/ui/settings/user_settings.py" line="275"/>
+        <source>A login to Nexus Mods is required for using Nexus Mods! Login to Nexus Mods or disable it.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
