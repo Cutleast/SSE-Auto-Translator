@@ -194,9 +194,43 @@ class TestStringUtils(CoreTest):
             string="Translated",
         )
 
+        # test that strings not requiring a translation aren't altered by form id
+        string4a = PluginString(
+            form_id="4",
+            type="INFO NAM1",
+            original="...",
+            string="...",
+            status=StringStatus.NoTranslationRequired,
+        )
+        string4b = PluginString(
+            form_id="4",
+            type="INFO NAM1",
+            original="...",
+            string="…",
+            status=StringStatus.TranslationComplete,
+        )
+
+        # test that strings not requiring a translation aren't altered by original
+        string5a = PluginString(
+            form_id="5",
+            type="INFO NAM1",
+            original="...",
+            string="...",
+            status=StringStatus.NoTranslationRequired,
+        )
+        string5b = PluginString(
+            form_id="a different form id",
+            type="INFO NAM1",
+            original="...",
+            string="…",
+            status=StringStatus.TranslationComplete,
+        )
+
         test_data.append((string1a, [string1b], string1c))
         test_data.append((string2a, [string2b], string2c))
         test_data.append((string3a, [string3b], string3a))
+        test_data.append((string4a, [string4b], string4a))
+        test_data.append((string5a, [string5b], string5a))
 
         return test_data
 
@@ -240,3 +274,101 @@ class TestStringUtils(CoreTest):
         assert actual_hash == expected_hash, (
             f"<{string_to_update}> and <{expected_string}> differ!"
         )
+
+    def test_update_string_list_keeps_no_translation_required_status(self) -> None:
+        """
+        Tests that `StringUtils.update_string_list()` keeps the status of added strings
+        that don't require a translation, even if a translation for their original text
+        is available.
+        """
+
+        # given
+        translation_strings: StringList = [
+            PluginString(
+                form_id="00000D01|Test.esp",
+                type="INFO NAM1",
+                original="...",
+                string="…",
+                status=StringStatus.TranslationComplete,
+            ),
+        ]
+        original_strings: StringList = [
+            PluginString(
+                form_id="00000D01|Test.esp",
+                type="INFO NAM1",
+                original="...",
+                status=StringStatus.NoTranslationRequired,
+            ),
+            PluginString(
+                form_id="00000D02|Test.esp",
+                type="INFO NAM1",
+                original="...",
+                status=StringStatus.NoTranslationRequired,
+            ),
+        ]
+
+        # when
+        changed: bool = StringUtils.update_string_list(
+            translation_strings=translation_strings, original_strings=original_strings
+        )
+
+        # then
+        assert changed
+        assert len(translation_strings) == 2
+        added_string: String = translation_strings[1]
+        assert added_string.id == original_strings[1].id
+        assert added_string.string == "..."
+        assert added_string.status == StringStatus.NoTranslationRequired
+
+    def test_update_string_list_changed_original(self) -> None:
+        """
+        Tests that `StringUtils.update_string_list()` resets strings with a changed
+        original text and only marks them as "translation required" if the new
+        original text requires a translation.
+        """
+
+        # given
+        translation_strings: StringList = [
+            PluginString(
+                form_id="00000D01|Test.esp",
+                type="INFO NAM1",
+                original="Hello",
+                string="Hallo",
+                status=StringStatus.TranslationComplete,
+            ),
+            PluginString(
+                form_id="00000D02|Test.esp",
+                type="INFO NAM1",
+                original="Hello",
+                string="Hallo",
+                status=StringStatus.TranslationComplete,
+            ),
+        ]
+        original_strings: StringList = [
+            PluginString(
+                form_id="00000D01|Test.esp",
+                type="INFO NAM1",
+                original="...",
+                status=StringStatus.NoTranslationRequired,
+            ),
+            PluginString(
+                form_id="00000D02|Test.esp",
+                type="INFO NAM1",
+                original="Goodbye",
+                status=StringStatus.TranslationRequired,
+            ),
+        ]
+
+        # when
+        changed: bool = StringUtils.update_string_list(
+            translation_strings=translation_strings, original_strings=original_strings
+        )
+
+        # then
+        assert changed
+        assert translation_strings[0].original == "..."
+        assert translation_strings[0].string == "..."
+        assert translation_strings[0].status == StringStatus.NoTranslationRequired
+        assert translation_strings[1].original == "Goodbye"
+        assert translation_strings[1].string == "Goodbye"
+        assert translation_strings[1].status == StringStatus.TranslationRequired

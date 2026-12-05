@@ -143,6 +143,7 @@ class StringUtils:
     ) -> bool:
         """
         Updates a string and attempts to translate it via similarities to existing strings.
+        Strings that do not require a translation are left unchanged.
 
         Args:
             string_to_update (String): String to update.
@@ -154,6 +155,9 @@ class StringUtils:
         Returns:
             bool: `True` if the string was updated, `False` otherwise.
         """
+
+        if string_to_update.status == StringStatus.NoTranslationRequired:
+            return False
 
         matched: bool = False
 
@@ -214,8 +218,10 @@ class StringUtils:
                 # string is missing -> add it
                 new_string: String = copy(original_string)
 
+                if new_string.status == StringStatus.NoTranslationRequired:
+                    new_string.string = new_string.original
                 # try to translate it by original text
-                if new_string.original in translation_by_originals:
+                elif new_string.original in translation_by_originals:
                     new_string.string = translation_by_originals[new_string.original]
                     new_string.status = StringStatus.TranslationIncomplete
                 else:
@@ -227,9 +233,14 @@ class StringUtils:
 
             elif translated_string.original != original_string.original:
                 # original string has changed -> reset translation to original and mark
-                # string as "translation required"
+                # string as "translation required" unless the new original doesn't
+                # require a translation
                 translated_string.original = original_string.original
-                translated_string.status = StringStatus.TranslationRequired
+                translated_string.status = (
+                    StringStatus.NoTranslationRequired
+                    if original_string.status == StringStatus.NoTranslationRequired
+                    else StringStatus.TranslationRequired
+                )
                 translated_string.string = translated_string.original
                 changed = True
 
