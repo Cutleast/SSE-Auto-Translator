@@ -228,15 +228,12 @@ class DatabaseUpdater(QObject):
                 and modfile.status >= TranslationStatus.RequiresTranslation
             ]
             for missing_modfile in missing_modfiles:
-                modfile_translation: Translation = (
-                    DatabaseService.create_translation_for_modfile(
-                        modfile=missing_modfile,
-                        database=self.__database,
-                        # we just merge it into the existing translation
-                        add_and_save=False,
-                    )
+                DatabaseService.create_translation_for_modfile(
+                    modfile=missing_modfile,
+                    database=self.__database,
+                    mod=mod,
+                    add_and_save=False,
                 )
-                existing_translation.strings.update(modfile_translation.strings)
                 self.log.debug(
                     f"Created new translation for mod file '{missing_modfile.path}' "
                     f"and added it to translation '{existing_translation.name}'."

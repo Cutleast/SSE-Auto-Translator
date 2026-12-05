@@ -459,11 +459,10 @@ class ModInstanceWidget(QTreeWidget):
         selected_mods: list[Mod] = [
             mod for mod, item in self.__mod_items.items() if item.isSelected()
         ]
-        selected_modfiles: list[ModFile] = [
-            modfile
-            for modfile_items in self.__modfile_items.values()
-            for modfile, item in modfile_items.items()
-            if item.isSelected()
+        selected_modfiles: list[tuple[Mod, ModFile]] = [
+            (mod, modfile)
+            for mod, modfiles in self.get_selected_modfiles().items()
+            for modfile in modfiles
         ]
 
         def process(pdisplay: ProgressDisplay) -> None:
@@ -471,8 +470,8 @@ class ModInstanceWidget(QTreeWidget):
                 ProgressUpdate(status_text=self.tr("Creating translations for mods..."))
             )
 
-            t: int = 0
             translation: Translation
+            translations_to_save: list[Translation] = []
             modfile_states: dict[ModFile, TranslationStatus] = {}
             for m, selected_mod in enumerate(selected_mods):
                 pdisplay.updateMainProgress(
@@ -491,7 +490,8 @@ class ModInstanceWidget(QTreeWidget):
                 translation = DatabaseService.create_translation_for_mod(
                     selected_mod, self.__database
                 )
-                t += 1
+                if translation not in translations_to_save:
+                    translations_to_save.append(translation)
 
                 modfile_states.update(
                     {
@@ -502,7 +502,7 @@ class ModInstanceWidget(QTreeWidget):
                     }
                 )
 
-            for m, selected_modfile in enumerate(selected_modfiles):
+            for m, (parent_mod, selected_modfile) in enumerate(selected_modfiles):
                 pdisplay.updateMainProgress(
                     ProgressUpdate(
                         status_text=(
@@ -524,9 +524,10 @@ class ModInstanceWidget(QTreeWidget):
                     continue  # no translation required for the mod file
 
                 translation = DatabaseService.create_translation_for_modfile(
-                    selected_modfile, self.__database
+                    selected_modfile, parent_mod, self.__database
                 )
-                t += 1
+                if translation not in translations_to_save:
+                    translations_to_save.append(translation)
 
                 modfile_states[selected_modfile] = (
                     TranslationStatus.TranslationIncomplete
@@ -534,9 +535,9 @@ class ModInstanceWidget(QTreeWidget):
 
             self.__state_service.set_modfile_states(modfile_states)
 
-            if t == 1:
-                self.highlight_translation_requested.emit(translation)  # pyright: ignore[reportPossiblyUnboundVariable]
-                self.edit_translation_requested.emit(translation)  # pyright: ignore[reportPossiblyUnboundVariable]
+            if len(translations_to_save) == 1:
+                self.highlight_translation_requested.emit(translations_to_save[0])
+                self.edit_translation_requested.emit(translations_to_save[0])
 
         ProgressDialog(process, QApplication.activeModalWidget()).run()
 

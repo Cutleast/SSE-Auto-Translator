@@ -1128,28 +1128,20 @@ Wenn du keinen Nexus Mods Premium Account hast, muss SSE-AT mit &quot;Mod Manage
     </message>
 </context>
 <context>
-    <name>DragHandle</name>
-    <message>
-        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/flex_container/drag_handle.py" line="55"/>
-        <source>Drag to rearrange</source>
-        <translation>Zum Neuanordnen ziehen</translation>
-    </message>
-</context>
-<context>
     <name>Editor</name>
     <message>
-        <location filename="src/core/editor/editor.py" line="279"/>
+        <location filename="src/core/editor/editor.py" line="266"/>
         <source>Translating with API...</source>
         <translation>Wird mit API übersetzt...</translation>
     </message>
     <message>
-        <location filename="src/core/editor/editor.py" line="717"/>
+        <location filename="src/core/editor/editor.py" line="704"/>
         <source>Collecting glossary term candidates...</source>
         <translation>Glossarkandidaten werden gesammelt...</translation>
     </message>
     <message>
-        <location filename="src/core/editor/editor.py" line="852"/>
-        <location filename="src/core/editor/editor.py" line="869"/>
+        <location filename="src/core/editor/editor.py" line="839"/>
+        <location filename="src/core/editor/editor.py" line="856"/>
         <source>Running translation diagnostics...</source>
         <translation>Übersetzungsdiagnosen werden durchgeführt...</translation>
     </message>
@@ -2116,32 +2108,32 @@ Auf &quot;Mehr Details&quot; klicken, um den verwendeten Filter anzusehen.</tran
 <context>
     <name>ModInstanceWidget</name>
     <message>
-        <location filename="src/ui/main_page/mod_instance/mod_instance.py" line="471"/>
+        <location filename="src/ui/main_page/mod_instance/mod_instance.py" line="472"/>
         <source>Creating translations for mods...</source>
         <translation>Übersetzungen werden für Mods erstellt...</translation>
     </message>
     <message>
-        <location filename="src/ui/main_page/mod_instance/mod_instance.py" line="481"/>
+        <location filename="src/ui/main_page/mod_instance/mod_instance.py" line="482"/>
         <source>Creating translation for mod &apos;{mod}&apos;...</source>
         <translation>Übersetzung für Mod &apos;{mod}&apos; wird erstellt...</translation>
     </message>
     <message>
-        <location filename="src/ui/main_page/mod_instance/mod_instance.py" line="510"/>
+        <location filename="src/ui/main_page/mod_instance/mod_instance.py" line="512"/>
         <source>Creating translation for mod file &apos;{modfile}&apos;...</source>
         <translation>Übersetzung für Moddatei &apos;{modfile}&apos; wird erstellt...</translation>
     </message>
     <message>
-        <location filename="src/ui/main_page/mod_instance/mod_instance.py" line="551"/>
+        <location filename="src/ui/main_page/mod_instance/mod_instance.py" line="554"/>
         <source>Importing installed translation...</source>
         <translation>Installierte Übersetzungen werden importiert...</translation>
     </message>
     <message>
-        <location filename="src/ui/main_page/mod_instance/mod_instance.py" line="586"/>
+        <location filename="src/ui/main_page/mod_instance/mod_instance.py" line="589"/>
         <source>Success!</source>
         <translation>Erfolgreich!</translation>
     </message>
     <message>
-        <location filename="src/ui/main_page/mod_instance/mod_instance.py" line="588"/>
+        <location filename="src/ui/main_page/mod_instance/mod_instance.py" line="591"/>
         <source>Translation successfully imported into database.</source>
         <translation>Übersetzung erfolgreich in die Datenbank importiert.</translation>
     </message>
@@ -2355,6 +2347,19 @@ Auf &quot;Mehr Details&quot; klicken, um den verwendeten Filter anzusehen.</tran
         <location filename="src/ui/startup_dialog/page.py" line="106"/>
         <source>Next</source>
         <translation>Weiter</translation>
+    </message>
+</context>
+<context>
+    <name>PanelGroup</name>
+    <message>
+        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/tile_container/panel_group.py" line="99"/>
+        <source>Drag a tab to arrange panels or reorder tabs.</source>
+        <translation>Ziehe einen Tab, um die Panel anzuordnen oder die Reihenfolge der Tabs zu ändern.</translation>
+    </message>
+    <message>
+        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/tile_container/panel_group.py" line="132"/>
+        <source>Close tab</source>
+        <translation>Tab schließen</translation>
     </message>
 </context>
 <context>
@@ -3929,6 +3934,39 @@ Auf &quot;Mehr Details&quot; klicken, um den verwendeten Filter anzusehen.</tran
         <location filename="core-lib/src/cutleast_core_lib/ui/widgets/text_history_dialog.py" line="157"/>
         <source>Current text</source>
         <translation>Aktueller Text</translation>
+    </message>
+</context>
+<context>
+    <name>TileContainer</name>
+    <message>
+        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/tile_container/tile_container.py" line="80"/>
+        <source>No visible panels.</source>
+        <translation>Keine sichtbaren Panels.</translation>
+    </message>
+    <message>
+        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/tile_container/tile_container.py" line="582"/>
+        <source>Split left</source>
+        <translation>Links teilen</translation>
+    </message>
+    <message>
+        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/tile_container/tile_container.py" line="583"/>
+        <source>Split right</source>
+        <translation>Rechts teilen</translation>
+    </message>
+    <message>
+        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/tile_container/tile_container.py" line="584"/>
+        <source>Split above</source>
+        <translation>Oben teilen</translation>
+    </message>
+    <message>
+        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/tile_container/tile_container.py" line="585"/>
+        <source>Split below</source>
+        <translation>Unten teilen</translation>
+    </message>
+    <message>
+        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/tile_container/tile_container.py" line="586"/>
+        <source>Insert tab</source>
+        <translation>Tab einfügen</translation>
     </message>
 </context>
 <context>
