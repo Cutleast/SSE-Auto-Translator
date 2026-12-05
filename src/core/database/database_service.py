@@ -690,6 +690,7 @@ class DatabaseService:
                 strings={},
                 database=database,
             )
+        is_new: bool = not database.is_translation_in_database(translation)
 
         relevant_modfiles: list[ModFile] = list(
             filter(
@@ -732,8 +733,7 @@ class DatabaseService:
         translation.remove_duplicates(save=False)
 
         if add_and_save:
-            translation.save()
-            cls.add_translation(translation, database)
+            cls.__add_or_update_translation(translation, is_new, database)
 
         cls.log.info(
             f"Created translation with strings for {len(translation.strings)} "
@@ -746,6 +746,7 @@ class DatabaseService:
     def create_translation_for_modfile(
         cls,
         modfile: ModFile,
+        mod: Mod,
         database: TranslationDatabase,
         apply_db: bool = True,
         add_and_save: bool = True,
@@ -753,8 +754,13 @@ class DatabaseService:
         """
         Creates a translation for the specified mod file.
 
+        If the mod file or any other mod file of the mod is already covered by a
+        translation in the database, the mod file is added to that translation instead of
+        creating a new one.
+
         Args:
             modfile (ModFile): Mod file to create translation for.
+            mod (Mod): Mod the mod file belongs to.
             database (TranslationDatabase): Database to add the translation to.
             apply_db (bool, optional): Whether to apply database. Defaults to True.
             add_and_save (bool, optional):
@@ -762,7 +768,14 @@ class DatabaseService:
                 True.
 
         Returns:
-            Translation: The created translation.
+            Translation: The created or extended translation.
+
+        ## Emitted Signals:
+            `TranslationDatabase.add_signal([translation])`:
+                If a new translation was created and `add_and_save` is True.
+            `TranslationDatabase.changed_signal(translation)`:
+                If an existing translation was extended and `add_and_save` is True.
+            `TranslationDatabase.update_signal()`: If `add_and_save` is True.
         """
 
         cls.log.info(f"Creating translation for mod file '{modfile.full_path}'...")
@@ -771,11 +784,16 @@ class DatabaseService:
             modfile.path
         )
         if translation is None:
+            translation = database.get_translation_by_mod(mod)
+
+        if translation is None:
+            name: str = mod.name
             translation = cls.create_blank_translation(
-                name=modfile.name + " - " + database.language.name,
+                name=name + " - " + database.language.name,
                 strings={},
                 database=database,
             )
+        is_new: bool = not database.is_translation_in_database(translation)
 
         modfile_strings: StringList = modfile.get_strings()
         for string in modfile_strings:
@@ -790,12 +808,45 @@ class DatabaseService:
         translation.remove_duplicates(save=False)
 
         if add_and_save:
-            translation.save()
-            cls.add_translation(translation, database)
+            cls.__add_or_update_translation(translation, is_new, database)
 
-        cls.log.info(f"Created translation with {len(modfile_strings)} string(s).")
+        if is_new:
+            cls.log.info(f"Created translation with {len(modfile_strings)} string(s).")
+        else:
+            cls.log.info(
+                f"Added mod file '{modfile.path}' with {len(modfile_strings)} string(s) "
+                f"to existing translation '{translation.name}'."
+            )
 
         return translation
+
+    @classmethod
+    def __add_or_update_translation(
+        cls, translation: Translation, is_new: bool, database: TranslationDatabase
+    ) -> None:
+        """
+        Saves the specified translation and either adds it to the database or notifies
+        about its changes if it is already in the database.
+
+        Args:
+            translation (Translation): Translation to save.
+            is_new (bool): Whether the translation is not yet in the database.
+            database (TranslationDatabase): Database the translation belongs to.
+
+        ## Emitted Signals:
+            `TranslationDatabase.add_signal([translation])`: If `is_new` is True.
+            `TranslationDatabase.changed_signal(translation)`: If `is_new` is False.
+            `TranslationDatabase.update_signal()`: Always.
+        """
+
+        translation.save()
+
+        if is_new:
+            cls.add_translation(translation, database)
+        else:
+            database.changed_signal.emit(translation)
+            database.update_signal.emit()
+            cls.save_database(database)
 
     @classmethod
     def create_translation_from_mod(

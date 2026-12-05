@@ -1126,28 +1126,20 @@ If you don’t have a Nexus Mods Premium account SSE-AT must be linked to &quot;
     </message>
 </context>
 <context>
-    <name>DragHandle</name>
-    <message>
-        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/flex_container/drag_handle.py" line="55"/>
-        <source>Drag to rearrange</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
     <name>Editor</name>
     <message>
-        <location filename="src/core/editor/editor.py" line="279"/>
+        <location filename="src/core/editor/editor.py" line="266"/>
         <source>Translating with API...</source>
         <translation>使用 API 翻译中...</translation>
     </message>
     <message>
-        <location filename="src/core/editor/editor.py" line="717"/>
+        <location filename="src/core/editor/editor.py" line="704"/>
         <source>Collecting glossary term candidates...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/core/editor/editor.py" line="852"/>
-        <location filename="src/core/editor/editor.py" line="869"/>
+        <location filename="src/core/editor/editor.py" line="839"/>
+        <location filename="src/core/editor/editor.py" line="856"/>
         <source>Running translation diagnostics...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2108,32 +2100,32 @@ Click on &quot;Show details&quot; to view used filter.</source>
 <context>
     <name>ModInstanceWidget</name>
     <message>
-        <location filename="src/ui/main_page/mod_instance/mod_instance.py" line="471"/>
+        <location filename="src/ui/main_page/mod_instance/mod_instance.py" line="472"/>
         <source>Creating translations for mods...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/ui/main_page/mod_instance/mod_instance.py" line="481"/>
+        <location filename="src/ui/main_page/mod_instance/mod_instance.py" line="482"/>
         <source>Creating translation for mod &apos;{mod}&apos;...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/ui/main_page/mod_instance/mod_instance.py" line="510"/>
+        <location filename="src/ui/main_page/mod_instance/mod_instance.py" line="512"/>
         <source>Creating translation for mod file &apos;{modfile}&apos;...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/ui/main_page/mod_instance/mod_instance.py" line="551"/>
+        <location filename="src/ui/main_page/mod_instance/mod_instance.py" line="554"/>
         <source>Importing installed translation...</source>
         <translation>正在导入已安装的翻译...</translation>
     </message>
     <message>
-        <location filename="src/ui/main_page/mod_instance/mod_instance.py" line="586"/>
+        <location filename="src/ui/main_page/mod_instance/mod_instance.py" line="589"/>
         <source>Success!</source>
         <translation>成功！</translation>
     </message>
     <message>
-        <location filename="src/ui/main_page/mod_instance/mod_instance.py" line="588"/>
+        <location filename="src/ui/main_page/mod_instance/mod_instance.py" line="591"/>
         <source>Translation successfully imported into database.</source>
         <translation>翻译文件已成功导入数据库。</translation>
     </message>
@@ -2347,6 +2339,19 @@ Click on &quot;Show details&quot; to view used filter.</source>
         <location filename="src/ui/startup_dialog/page.py" line="106"/>
         <source>Next</source>
         <translation>下一步</translation>
+    </message>
+</context>
+<context>
+    <name>PanelGroup</name>
+    <message>
+        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/tile_container/panel_group.py" line="99"/>
+        <source>Drag a tab to arrange panels or reorder tabs.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/tile_container/panel_group.py" line="132"/>
+        <source>Close tab</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -3919,6 +3924,39 @@ Click on &quot;Show details&quot; to view used filter.</source>
     <message>
         <location filename="core-lib/src/cutleast_core_lib/ui/widgets/text_history_dialog.py" line="157"/>
         <source>Current text</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>TileContainer</name>
+    <message>
+        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/tile_container/tile_container.py" line="80"/>
+        <source>No visible panels.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/tile_container/tile_container.py" line="582"/>
+        <source>Split left</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/tile_container/tile_container.py" line="583"/>
+        <source>Split right</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/tile_container/tile_container.py" line="584"/>
+        <source>Split above</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/tile_container/tile_container.py" line="585"/>
+        <source>Split below</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/tile_container/tile_container.py" line="586"/>
+        <source>Insert tab</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

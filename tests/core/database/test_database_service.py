@@ -90,25 +90,95 @@ class TestDatabaseService(CoreTest):
 
     def test_create_translation_for_mod_file(self, tmp_path: Path) -> None:
         """
-        Tests `DatabaseService.create_translation_for_mod()`.
+        Tests `DatabaseService.create_translation_for_modfile()`.
         """
 
         # given
-        modfile: ModFile = self.get_modfile_from_mod(
-            DataFactory.instance_mod("RS Children Overhaul"), "RSChildren.esp"
-        )
+        mod: Mod = DataFactory.instance_mod("RS Children Overhaul")
+        modfile: ModFile = self.get_modfile_from_mod(mod, "RSChildren.esp")
         database: TranslationDatabase = DataFactory.database(tmp_path)
 
         # when
         created_translation: Translation = (
             DatabaseService.create_translation_for_modfile(
-                modfile, database, add_and_save=False
+                modfile, mod, database, add_and_save=False
             )
         )
 
         # then
-        assert created_translation.name == "RSChildren.esp - German"
+        assert created_translation.name == "RS Children Overhaul - German"
         assert list(created_translation.strings.keys()) == [Path("RSChildren.esp")]
+
+    def test_create_translation_for_mod_file_merges_into_existing_translation(
+        self, tmp_path: Path
+    ) -> None:
+        """
+        Tests that `DatabaseService.create_translation_for_modfile()` adds the mod file
+        to an existing translation of another mod file of the same mod.
+        """
+
+        # given
+        mod: Mod = DataFactory.instance_mod("RS Children Overhaul")
+        main_esp: ModFile = self.get_modfile_from_mod(mod, "RSChildren.esp")
+        master_esm: ModFile = self.get_modfile_from_mod(mod, "RSkyrimChildren.esm")
+        database: TranslationDatabase = DataFactory.database(tmp_path)
+        existing_translation: Translation = DatabaseService.create_blank_translation(
+            name="Existing Translation",
+            strings={main_esp.path: main_esp.get_strings()},
+            database=database,
+        )
+        existing_translation.save()
+        database.user_translations.append(existing_translation)
+
+        changed_translations: list[Translation] = []
+        added_translations: list[list[Translation]] = []
+        database.changed_signal.connect(changed_translations.append)
+        database.add_signal.connect(added_translations.append)
+
+        # when
+        translation: Translation = DatabaseService.create_translation_for_modfile(
+            master_esm, mod, database
+        )
+
+        # then
+        assert translation is existing_translation
+        assert database.user_translations == [existing_translation]
+        assert sorted(translation.strings.keys()) == [
+            Path("RSChildren.esp"),
+            Path("RSkyrimChildren.esm"),
+        ]
+        assert (translation.path / "RSkyrimChildren.esm.json").is_file()
+        assert changed_translations == [existing_translation]
+        assert added_translations == []
+
+    def test_create_translation_for_mod_files_of_same_mod(self, tmp_path: Path) -> None:
+        """
+        Tests that `DatabaseService.create_translation_for_modfile()` adds multiple mod
+        files of the same mod to a single new translation.
+        """
+
+        # given
+        mod: Mod = DataFactory.instance_mod("RS Children Overhaul")
+        main_esp: ModFile = self.get_modfile_from_mod(mod, "RSChildren.esp")
+        master_esm: ModFile = self.get_modfile_from_mod(mod, "RSkyrimChildren.esm")
+        database: TranslationDatabase = DataFactory.database(tmp_path)
+
+        # when
+        first_translation: Translation = DatabaseService.create_translation_for_modfile(
+            main_esp, mod, database
+        )
+        second_translation: Translation = DatabaseService.create_translation_for_modfile(
+            master_esm, mod, database
+        )
+
+        # then
+        assert first_translation is second_translation
+        assert database.user_translations == [first_translation]
+        assert first_translation.name == "RS Children Overhaul - German"
+        assert sorted(first_translation.strings.keys()) == [
+            Path("RSChildren.esp"),
+            Path("RSkyrimChildren.esm"),
+        ]
 
     def test_create_translation_from_mod(self, tmp_path: Path) -> None:
         """
