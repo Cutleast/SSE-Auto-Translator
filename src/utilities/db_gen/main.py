@@ -284,9 +284,12 @@ class DbGen(Utility):
                     continue
 
                 original: str = original_string_table[string_id]
+                translated: str = translated_string_table[string_id]
+                # A string that differs in the official translation is displayed in-game,
+                # even if it resembles an internal identifier, like "SnowElf".
                 status: StringStatus = (
                     StringStatus.TranslationComplete
-                    if requires_translation(original)
+                    if translated != original or requires_translation(original)
                     else StringStatus.NoTranslationRequired
                 )
                 for string in references:
@@ -294,7 +297,7 @@ class DbGen(Utility):
                         mode="json", exclude={"status"}, exclude_defaults=True
                     )
                     string_data["original"] = original
-                    string_data["string"] = translated_string_table[string_id]
+                    string_data["string"] = translated
                     string_data["status"] = status.name
                     plugin_strings.append(string_data)
 

@@ -46,14 +46,14 @@ wheels = [
 
 [[package]]
 name = "bethkit"
-version = "2.6.0"
+version = "2.6.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pydantic" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/92/79/5f8e724c60da18b0241d23a44cfad83fb989d19a5e3073aabaad6029fe1c/bethkit-2.6.0-py3-none-manylinux_2_34_x86_64.whl", hash = "sha256:28f5807e1b1dec965683a8448b11596676799ca10874eb0ed38daf0af4b157e9", size = 3157502, upload-time = "2026-11-01T21:05:54.445Z" },
-    { url = "https://files.pythonhosted.org/packages/8b/f8/e64cdeb8cb4b325ff7bff6f2ac6d1b45d23d63e89bed6407a61f23569845/bethkit-2.6.0-py3-none-win_amd64.whl", hash = "sha256:063bfb4156f63edbc51f1c8b5b44ccb1538446a7fda9734afe57ca1d4c429ac6", size = 3071946, upload-time = "2026-11-01T21:05:56.566Z" },
+    { url = "https://files.pythonhosted.org/packages/fa/ae/4161169d328913b1822778d9ba27a2f741c7fe8c31651855b07c605669a8/bethkit-2.6.2-py3-none-manylinux_2_34_x86_64.whl", hash = "sha256:b504f42350b3d7decab67423b2c135abf645b3472542dd00322b1835e956b56d", size = 3156610, upload-time = "2026-12-05T15:45:00.887Z" },
+    { url = "https://files.pythonhosted.org/packages/4c/04/9d04c76074bbb89b36e179589ce697fcb42a176e9bead3f4544cbe97544f/bethkit-2.6.2-py3-none-win_amd64.whl", hash = "sha256:ca3706fdee8e3b5c2123fc7a41fed98e8dc730539b70dd61b944d4b85a0ede1b", size = 3087190, upload-time = "2026-12-05T15:45:03.117Z" },
 ]
 
 [[package]]

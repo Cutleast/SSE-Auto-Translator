@@ -364,6 +364,8 @@ class TestDbGen(BaseTest):
             ("Book title", "Buchtitel", StringStatus.TranslationComplete),
             ("...", "...", StringStatus.NoTranslationRequired),
             ("<p>", "<p>", StringStatus.NoTranslationRequired),
+            ("SnowElf", "Schnee-Elf", StringStatus.TranslationComplete),
+            ("SnowElf", "SnowElf", StringStatus.NoTranslationRequired),
         ],
     )
     def test_create_database_sets_status(
