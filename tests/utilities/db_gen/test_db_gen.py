@@ -22,6 +22,7 @@ from bethkit import (
 
 from core.file_types.plugin.file import ExternalStringId
 from core.file_types.plugin.string import PluginString
+from core.string.string_status import StringStatus
 from utilities.db_gen.main import DbGen
 
 from ...base_test import BaseTest
@@ -356,3 +357,64 @@ class TestDbGen(BaseTest):
             assert len(descriptions) == 1
             assert descriptions[0]["original"] == "Book description"
             assert descriptions[0]["string"] == "Buchbeschreibung"
+
+    @pytest.mark.parametrize(
+        "original, translated, expected_status",
+        [
+            ("Book title", "Buchtitel", StringStatus.TranslationComplete),
+            ("...", "...", StringStatus.NoTranslationRequired),
+            ("<p>", "<p>", StringStatus.NoTranslationRequired),
+        ],
+    )
+    def test_create_database_sets_status(
+        self,
+        tmp_path: Path,
+        original: str,
+        translated: str,
+        expected_status: StringStatus,
+    ) -> None:
+        """
+        Tests that `utilities.db_gen.main.DbGen.create_database()` sets the same string
+        status that the extraction of plugins that are not localized would set.
+
+        Args:
+            tmp_path (Path): Temporary folder for the test files.
+            original (str): The English original of the strings.
+            translated (str): The translation of the strings.
+            expected_status (StringStatus): The expected status of the strings.
+        """
+
+        # given
+        original_path: Path = tmp_path / "original"
+        translated_path: Path = tmp_path / "translated"
+        plugin_path: Path = original_path / "Books.esp"
+        original_path.mkdir()
+        TestDbGen.__write_localized_plugin(plugin_path)
+        for folder, language, text in (
+            (original_path, "english", original),
+            (translated_path, "german", translated),
+        ):
+            strings_folder: Path = folder / "Strings"
+            strings_folder.mkdir(parents=True)
+            for kind, suffix in (
+                (StringFileKind.STRINGS, ".strings"),
+                (StringFileKind.DL_STRINGS, ".dlstrings"),
+            ):
+                with StringTable.new(kind) as table:
+                    table.insert(7, text.encode("utf-8"))
+                    table.write_to_file(strings_folder / f"Books_{language}{suffix}")
+        db_gen = DbGen()
+        output_folder: Path = tmp_path / "database"
+
+        # when
+        db_gen.create_database(original_path, translated_path, "german", output_folder)
+        strings: list[PluginString] = [
+            PluginString.model_validate(string_data)
+            for string_data in json.loads(
+                (output_folder / "books.esp.json").read_text("utf-8")
+            )
+        ]
+
+        # then
+        assert len(strings) == 3
+        assert all(string.status == expected_status for string in strings)

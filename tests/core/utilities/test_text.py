@@ -18,9 +18,14 @@ from core.utilities.text import (
     get_word_stems,
     get_words,
     is_at_sentence_start,
+    is_camel_case,
+    is_file_path,
+    is_snake_case,
     normalize_word,
     plain_text,
     remove_non_text,
+    remove_placeholders,
+    requires_translation,
     stem_word,
 )
 
@@ -338,3 +343,131 @@ class TestText:
             "%.2f": 1,
             "%s": 1,
         }
+
+    @pytest.mark.parametrize(
+        "text, expected_output",
+        [
+            ("Iron Sword", True),
+            ("Deals <mag> points of damage.", True),
+            ("<Alias=Player>'s house", True),
+            ("Hello <Alias=Some_Actor>, how are you?", True),
+            ("[Locked]", True),
+            ("Line one\nLine two", True),
+            ("龙裔", True),
+            ("WoollyRhino", True),
+            ("A", True),
+            ("...", False),
+            ('<img src="example.png" />', False),
+            ("<p>", False),
+            ("<Alias=Player>", False),
+            ("[pagebreak]", False),
+            ("{0} %d", False),
+            ("100", False),
+            ("- 5% -", False),
+            ("", False),
+            ("   ", False),
+            ("Text\x00", False),
+            ("IronSwordEditorId", False),
+            ("iron_sword", False),
+            ("meshes\\armor\\iron.nif", False),
+            ("https://www.nexusmods.com", False),
+        ],
+    )
+    def test_requires_translation(self, text: str, expected_output: bool) -> None:
+        """
+        Tests that only texts with displayed plain text require translation.
+
+        Args:
+            text (str): The text to check.
+            expected_output (bool): Whether the text is expected to require translation.
+        """
+
+        # when
+        actual_output: bool = requires_translation(text)
+
+        # then
+        assert actual_output == expected_output
+
+    def test_remove_placeholders(self) -> None:
+        """
+        Tests that placeholders are removed, but bracketed text is kept.
+        """
+
+        # when
+        actual_output: str = remove_placeholders("<font color='#FF0000'>[Locked]</font>")
+
+        # then
+        assert actual_output == "[Locked]"
+
+    @pytest.mark.parametrize(
+        "text, expected_output",
+        [
+            ("IronSword", True),
+            ("ironSword", True),
+            ("Iron", False),
+            ("IRON", False),
+            ("Iron Sword", False),
+            ("Ab", False),
+        ],
+    )
+    def test_is_camel_case(self, text: str, expected_output: bool) -> None:
+        """
+        Tests that camelCase and PascalCase identifiers are detected.
+
+        Args:
+            text (str): The text to check.
+            expected_output (bool): Whether the text is expected to be camelCase.
+        """
+
+        # when
+        actual_output: bool = is_camel_case(text)
+
+        # then
+        assert actual_output == expected_output
+
+    @pytest.mark.parametrize(
+        "text, expected_output",
+        [("iron_sword", True), ("Iron Sword", False), ("an iron_sword", False)],
+    )
+    def test_is_snake_case(self, text: str, expected_output: bool) -> None:
+        """
+        Tests that snake_case identifiers are detected.
+
+        Args:
+            text (str): The text to check.
+            expected_output (bool): Whether the text is expected to be snake_case.
+        """
+
+        # when
+        actual_output: bool = is_snake_case(text)
+
+        # then
+        assert actual_output == expected_output
+
+    @pytest.mark.parametrize(
+        "text, expected_output",
+        [
+            ("meshes\\armor\\iron.nif", True),
+            ("C:/Games/Skyrim/Data/Skyrim.esm", True),
+            ("textures/interface/map.dds", True),
+            ("http://example.com/page", True),
+            ("and/or", False),
+            ("Him/Her", False),
+            ("file.txt", False),
+            ("See meshes/iron.nif", False),
+        ],
+    )
+    def test_is_file_path(self, text: str, expected_output: bool) -> None:
+        """
+        Tests that file paths and URLs are detected.
+
+        Args:
+            text (str): The text to check.
+            expected_output (bool): Whether the text is expected to be a file path.
+        """
+
+        # when
+        actual_output: bool = is_file_path(text)
+
+        # then
+        assert actual_output == expected_output

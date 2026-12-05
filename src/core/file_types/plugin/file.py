@@ -31,12 +31,12 @@ from core.string.string_status import StringStatus
 from core.string.types import String, StringList
 from core.translation_context.reference_resolver import ReferenceResolver
 from core.translation_context.related import RelatedString
+from core.utilities.text import requires_translation
 
 from .context_extractor import PluginContextExtractor
 from .string import PluginString
 from .string_indexes import StringIndexes
 from .string_type_names import StringTypeNames
-from .utilities import IGNORED_STRING_TYPES, is_valid_string
 
 ExternalStringId: TypeAlias = tuple[StringFileKind, int]
 """Table kind and numeric ID of an external plugin string."""
@@ -51,6 +51,13 @@ class PluginFile(ModFile):
 
     MAX_SIBLINGS: ClassVar[int] = 10
     """Maximum number of other strings of the same record shown as related strings."""
+
+    IGNORED_STRING_TYPES: ClassVar[list[str]] = [
+        "BPTD BPTN",
+        "FACT FNAM",
+        "FACT MNAM",
+    ]
+    """Record and subrecord types of strings that are not displayed in-game."""
 
     @property
     @override
@@ -179,7 +186,7 @@ class PluginFile(ModFile):
                 "ascii"
             )
             string_type: str = f"{record_type} {subrecord_type}"
-            if string_type in IGNORED_STRING_TYPES:
+            if string_type in PluginFile.IGNORED_STRING_TYPES:
                 continue
 
             # The editor ID is only read for records with strings that are not ignored,
@@ -196,7 +203,7 @@ class PluginFile(ModFile):
                 original=text,
                 status=(
                     StringStatus.TranslationRequired
-                    if is_valid_string(text)
+                    if requires_translation(text)
                     else StringStatus.NoTranslationRequired
                 ),
             )
