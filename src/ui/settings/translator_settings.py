@@ -255,8 +255,8 @@ class TranslatorSettings(SettingsPage[TranslatorConfig]):
                 "Studio or Ollama. In short: Any OpenAI-compatible LLM provider can "
                 "be setup here.<br/>For additional instructions see the documentation:"
             )
-            + " <a href='https://moddingforge.com/docs/sse-at/editor#llm_translation'>"
-            "https://moddingforge.com/docs/sse-at/editor#llm_translation</a>"
+            + " <a href='https://moddingforge.com/docs/sse-at/editor#llm-translation'>"
+            "https://moddingforge.com/docs/sse-at/editor#llm-translation</a>"
         )
         help_label.setOpenExternalLinks(True)
         help_label.setTextFormat(Qt.TextFormat.RichText)
