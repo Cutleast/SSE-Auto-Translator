@@ -41,6 +41,10 @@ class ProviderManager:
         self.log.debug(f"Provider preference: '{self.__provider_preference}'")
 
         for source in self.__get_configured_sources():
+            if source == Source.NexusMods and not user_config.use_nexus_mods:
+                self.log.info("Nexus Mods is disabled by the user configuration.")
+                continue
+
             self.__initialize_provider(source, user_config)
 
     @property
@@ -78,6 +82,17 @@ class ProviderManager:
 
         return source in self.__providers
 
+    def remove_provider(self, source: Source) -> None:
+        """
+        Removes an initialized provider, making its source unavailable.
+
+        Args:
+            source (Source): Source of the provider to remove.
+        """
+
+        if self.__providers.pop(source, None) is not None:
+            self.log.info(f"Removed provider for source '{source}'.")
+
     def __get_configured_sources(self) -> tuple[Source, ...]:
         """
         Gets the sources configured by the user's provider preference.
@@ -109,8 +124,9 @@ class ProviderManager:
             match source:
                 case Source.NexusMods:
                     provider = NexusModsApi()
-                    provider.set_api_key(user_config.api_key)
-                    provider.set_website_session(user_config.nexus_website_session)
+                    if user_config.api_key is not None:
+                        provider.set_api_key(user_config.api_key)
+                        provider.set_website_session(user_config.nexus_website_session)
 
                 case Source.Confrerie:
                     provider = CDTApi()

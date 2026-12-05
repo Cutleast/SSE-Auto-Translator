@@ -4,12 +4,9 @@ Copyright (c) Cutleast
 
 from typing import Optional, override
 
-from cutleast_core_lib.ui.widgets.key_edit import KeyLineEdit
-from cutleast_core_lib.ui.widgets.tab_widget import TabWidget
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import (
     QDialog,
-    QHBoxLayout,
     QLabel,
     QPushButton,
     QSizePolicy,
@@ -17,29 +14,46 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from core.translation_provider.nm_api.nm_api import NexusModsApi
-
 from .nexus_login_dialog import NexusLoginDialog
 
 
 class ApiSetup(QWidget):
     """
-    Widget for API Setup.
+    Widget for logging into Nexus Mods via the browser (Single-Sign-On).
     """
 
     valid_signal = Signal(bool)
-    is_valid: bool = False
-    api_key: Optional[str] = None
+    """
+    Signal emitted when the validity of the login changes.
+
+    Args:
+        bool: Whether a valid login was obtained.
+    """
+
+    is_valid: bool
+    """Whether a valid login was obtained."""
+
+    api_key: Optional[str]
+    """The API key returned by the login."""
 
     website_session: Optional[str]
     """The encrypted website session returned by the shared SSO login."""
+
+    __sso_button: QPushButton
 
     @override
     def __init__(self) -> None:
         super().__init__()
 
+        self.is_valid = False
+        self.api_key = None
         self.website_session = None
 
+        self.__init_ui()
+
+        self.__sso_button.clicked.connect(self.__start_sso)
+
+    def __init_ui(self) -> None:
         vlayout = QVBoxLayout()
         vlayout.setContentsMargins(0, 0, 0, 0)
         vlayout.setAlignment(Qt.AlignmentFlag.AlignTop)
@@ -49,8 +63,8 @@ class ApiSetup(QWidget):
         api_help_label = QLabel(
             self.tr(
                 "In order to get translations from Nexus Mods this tool needs access "
-                "to the Nexus Mods API. You can setup access by two methods: "
-                "insert API key manually or via SSO (Single-Sign-On)."
+                "to the Nexus Mods API and website. Login to Nexus Mods via your "
+                "browser to grant access."
             )
         )
         api_help_label.setWordWrap(True)
@@ -58,70 +72,26 @@ class ApiSetup(QWidget):
 
         vlayout.addSpacing(10)
 
-        tab_widget = TabWidget()
-        tab_widget.setTabBarAlignment(Qt.AlignmentFlag.AlignHCenter)
-        vlayout.addWidget(tab_widget, stretch=1)
-
-        sso_box = QWidget()
-        sso_vlayout = QVBoxLayout()
-        sso_vlayout.setContentsMargins(0, 0, 0, 0)
-        sso_box.setLayout(sso_vlayout)
-        sso_button = QPushButton(
+        self.__sso_button = QPushButton(
             self.tr("Click here to login to Nexus Mods via browser")
         )
-        sso_button.setSizePolicy(
+        self.__sso_button.setSizePolicy(
             QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding
         )
+        vlayout.addWidget(self.__sso_button, stretch=1)
 
-        def start_sso() -> None:
-            dialog = NexusLoginDialog(self)
-            try:
-                if dialog.exec() != QDialog.DialogCode.Accepted:
-                    return
-                self.api_key = dialog.api_key
-                self.website_session = dialog.website_session
-            finally:
-                dialog.deleteLater()
-            sso_button.setText(self.tr("Successfully logged into Nexus Mods"))
-            self.setDisabled(True)
-            self.is_valid = True
-            self.valid_signal.emit(True)
-
-        sso_button.clicked.connect(start_sso)
-        sso_vlayout.addWidget(sso_button)
-        tab_widget.addTab(sso_box, self.tr("Single-Sign-On (browser)"))
-
-        api_key_box = QWidget()
-        api_key_vlayout = QVBoxLayout()
-        api_key_vlayout.setContentsMargins(0, 0, 0, 0)
-        api_key_box.setLayout(api_key_vlayout)
-        api_key_hlayout = QHBoxLayout()
-        api_key_vlayout.addLayout(api_key_hlayout)
-        api_key_label = QLabel(self.tr("Insert your API key"))
-        api_key_hlayout.addWidget(api_key_label)
-        self.api_key_entry = KeyLineEdit()
-        api_key_hlayout.addWidget(self.api_key_entry)
-        api_key_check_button = QPushButton(self.tr("Check API key"))
-
-        def check_api_key() -> None:
-            key = self.api_key_entry.text().strip()
-
-            if not key:
+    def __start_sso(self) -> None:
+        dialog = NexusLoginDialog(self)
+        try:
+            if dialog.exec() != QDialog.DialogCode.Accepted:
                 return
 
-            api_key_check_button.setText("Checking API key...")
-            if NexusModsApi().is_api_key_valid(key):
-                self.api_key = key
-                self.website_session = None
-                self.is_valid = True
-                self.valid_signal.emit(True)
-                api_key_check_button.setText(self.tr("API key is valid!"))
-                self.setDisabled(True)
-            else:
-                self.is_valid = False
-                self.valid_signal.emit(False)
-                api_key_check_button.setText(self.tr("API key is invalid!"))
+            self.api_key = dialog.api_key
+            self.website_session = dialog.website_session
+        finally:
+            dialog.deleteLater()
 
-        api_key_check_button.clicked.connect(check_api_key)
-        api_key_vlayout.addWidget(api_key_check_button)
-        tab_widget.addTab(api_key_box, self.tr("Manual Setup"))
+        self.__sso_button.setText(self.tr("Successfully logged into Nexus Mods"))
+        self.__sso_button.setDisabled(True)
+        self.is_valid = True
+        self.valid_signal.emit(True)

@@ -7,7 +7,6 @@ from typing import Optional, cast, override
 from cutleast_core_lib.core.config.exceptions import ConfigValidationError
 from cutleast_core_lib.ui.settings.settings_page import SettingsPage
 from cutleast_core_lib.ui.widgets.enum_dropdown import EnumDropdown
-from cutleast_core_lib.ui.widgets.key_edit import KeyLineEdit
 from cutleast_core_lib.ui.widgets.link_button import LinkButton
 from mod_manager_lib.core.game_service import GameService
 from mod_manager_lib.core.mod_manager.modorganizer.instance_info import MO2InstanceInfo
@@ -32,7 +31,7 @@ from core.config.user_config import UserConfig
 from core.translation_provider.provider_preference import ProviderPreference
 from core.utilities.constants import GAME_ID
 from core.utilities.game_language import GameLanguage
-from ui.widgets.api_setup_dialog import ApiSetupDialog
+from ui.widgets.nexus_login_dialog import NexusLoginDialog
 
 from .blacklist_dialog import BlacklistDialog
 
@@ -47,7 +46,11 @@ class UserSettings(SettingsPage[UserConfig]):
     __lang_box: EnumDropdown[GameLanguage]
     __source_label: QLabel
     __source_box: EnumDropdown[ProviderPreference]
-    __api_key_entry: KeyLineEdit
+    __use_nexus_box: QCheckBox
+    __nexus_login_row_label: QLabel
+    __nexus_login_label: QLabel
+    __nexus_login_button: QPushButton
+    __api_key: Optional[str]
     __website_session: Optional[str]
     __masterlist_box: QCheckBox
 
@@ -58,6 +61,7 @@ class UserSettings(SettingsPage[UserConfig]):
 
     @override
     def _init_ui(self) -> None:
+        self.__api_key = self._config.api_key
         self.__website_session = self._config.nexus_website_session
 
         scroll_widget = QWidget()
@@ -105,18 +109,7 @@ class UserSettings(SettingsPage[UserConfig]):
         self.__source_box.setEnabled(self._config.language == GameLanguage.French)
         translations_flayout.addRow(self.__source_label, self.__source_box)
 
-        api_key_hlayout = QHBoxLayout()
-        self.__api_key_entry = KeyLineEdit()
-        self.__api_key_entry.setText(self._config.api_key)
-        self.__api_key_entry.textChanged.connect(lambda _: self.changed_signal.emit())
-        self.__api_key_entry.textChanged.connect(
-            lambda _: self.restart_required_signal.emit()
-        )
-        api_key_hlayout.addWidget(self.__api_key_entry, 1)
-        api_setup_button = QPushButton(self.tr("Start API setup..."))
-        api_setup_button.clicked.connect(self.__start_api_setup)
-        api_key_hlayout.addWidget(api_setup_button)
-        translations_flayout.addRow("*" + self.tr("Nexus Mods API Key"), api_key_hlayout)
+        self.__init_nexus_settings(translations_flayout)
 
         self.__masterlist_box = QCheckBox()
         self.__masterlist_box.setText(
@@ -135,6 +128,66 @@ class UserSettings(SettingsPage[UserConfig]):
         )
         author_blacklist_button.clicked.connect(self.__open_author_blacklist)
         translations_flayout.addRow(author_blacklist_button)
+
+    def __init_nexus_settings(self, translations_flayout: QFormLayout) -> None:
+        """
+        Initializes the settings for the Nexus Mods login.
+
+        Args:
+            translations_flayout (QFormLayout): Layout to add the settings to.
+        """
+
+        self.__use_nexus_box = QCheckBox(
+            self.tr(
+                "Use Nexus Mods for online features (scanning and downloading "
+                "translations)"
+            )
+        )
+        self.__use_nexus_box.setChecked(self._config.use_nexus_mods)
+        self.__use_nexus_box.stateChanged.connect(lambda _: self.changed_signal.emit())
+        self.__use_nexus_box.stateChanged.connect(
+            lambda _: self.restart_required_signal.emit()
+        )
+        self.__use_nexus_box.stateChanged.connect(
+            lambda _: self.__update_nexus_login_state()
+        )
+        translations_flayout.addRow(self.__use_nexus_box)
+
+        nexus_login_hlayout = QHBoxLayout()
+        self.__nexus_login_label = QLabel()
+        nexus_login_hlayout.addWidget(self.__nexus_login_label, 1)
+        self.__nexus_login_button = QPushButton(self.tr("Login to Nexus Mods..."))
+        self.__nexus_login_button.clicked.connect(self.__start_nexus_login)
+        nexus_login_hlayout.addWidget(self.__nexus_login_button)
+        self.__nexus_login_row_label = QLabel(self.tr("Nexus Mods login"))
+        translations_flayout.addRow(self.__nexus_login_row_label, nexus_login_hlayout)
+
+        self.__update_nexus_login_state()
+
+    def __update_nexus_login_state(self) -> None:
+        """
+        Updates the Nexus Mods login status label and button.
+        """
+
+        enabled: bool = self.__use_nexus_box.isChecked()
+        self.__nexus_login_row_label.setEnabled(enabled)
+        self.__nexus_login_label.setEnabled(enabled)
+        self.__nexus_login_button.setEnabled(enabled)
+
+        if self.__is_logged_in():
+            self.__nexus_login_label.setText(self.tr("Logged in"))
+        else:
+            self.__nexus_login_label.setText(self.tr("Not logged in"))
+
+    def __is_logged_in(self) -> bool:
+        """
+        Checks whether credentials for Nexus Mods are available.
+
+        Returns:
+            bool: Whether an API key and a website session are available.
+        """
+
+        return bool(self.__api_key and self.__website_session)
 
     def __init_instance_settings(self) -> None:
         instance_group = QGroupBox("*" + self.tr("Modlist"))
@@ -184,30 +237,39 @@ class UserSettings(SettingsPage[UserConfig]):
         ):
             self.changed_signal.emit()
 
-    def __start_api_setup(self) -> None:
-        dialog = ApiSetupDialog()
+    def __start_nexus_login(self) -> None:
+        dialog = NexusLoginDialog(QApplication.activeModalWidget())
 
-        if dialog.exec() == QDialog.DialogCode.Accepted:
-            api_key: str = dialog.get_api_key()
-            website_session: Optional[str] = dialog.get_website_session()
-            api_key_changed: bool = api_key != self.__api_key_entry.text()
-            session_changed: bool = website_session != self.__website_session
+        try:
+            if dialog.exec() != QDialog.DialogCode.Accepted:
+                return
+
+            api_key: Optional[str] = dialog.api_key
+            website_session: Optional[str] = dialog.website_session
+        finally:
+            dialog.deleteLater()
+
+        if not api_key or not website_session:
+            return
+
+        if api_key != self.__api_key or website_session != self.__website_session:
+            self.__api_key = api_key
             self.__website_session = website_session
-            self.__api_key_entry.setText(api_key)
-            if session_changed and not api_key_changed:
-                self.changed_signal.emit()
-                self.restart_required_signal.emit()
+            self.__update_nexus_login_state()
+            self.changed_signal.emit()
+            self.restart_required_signal.emit()
 
     @override
     def validate(self) -> None:
         if (
-            self.__source_box.getCurrentValue() != ProviderPreference.OnlyConfrerie
-            and not self.__api_key_entry.text().strip()
+            self.__use_nexus_box.isChecked()
+            and self.__source_box.getCurrentValue() != ProviderPreference.OnlyConfrerie
+            and not self.__is_logged_in()
         ):
             raise ConfigValidationError(
                 self.tr(
-                    "An API key is required for downloading translations from Nexus "
-                    "Mods!"
+                    "A login to Nexus Mods is required for using Nexus Mods! Login to "
+                    "Nexus Mods or disable it."
                 )
             )
 
@@ -215,8 +277,14 @@ class UserSettings(SettingsPage[UserConfig]):
     def apply(self) -> None:
         with self._config_manager.edit():
             self._config.language = self.__lang_box.getCurrentValue()
-            self._config.api_key = self.__api_key_entry.text()
-            self._config.nexus_website_session = self.__website_session
+            self._config.use_nexus_mods = self.__use_nexus_box.isChecked()
+            if self._config.use_nexus_mods:
+                self._config.api_key = self.__api_key
+                self._config.nexus_website_session = self.__website_session
+            else:
+                self._config.api_key = None
+                self._config.nexus_website_session = None
+
             self._config.mod_instance = cast(
                 Optional[MO2InstanceInfo | ProfileInfo],
                 self.__modinstance_selector.get_cur_instance_data(),
