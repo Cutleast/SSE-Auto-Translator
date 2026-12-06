@@ -1,3 +1,66 @@
+# v3.3.0
+
+This update focuses on creating and editing translations: SSE-AT can now translate with AI language models, the translation editor got a major overhaul and the entire app has a new look.
+
+**RECOMMENDED:** Because of a change to how SSE-AT is built, it is strongly recommended to delete everything **but** the `data` folder of your existing SSE-AT installation before updating. Your user data is kept in `data`.
+
+## Highlights
+
+- **AI translation with large language models (LLMs)**
+    - Available as a new translator next to Google Translator and DeepL
+    - Works with local servers (e.g. LM Studio, Ollama) and online providers (e.g. OpenAI, Google Gemini, Anthropic, OpenRouter)
+    - The AI knows what it is translating: it gets the kind of text, the speaker, related texts and the official translations of names from the base game
+    - Optional instructions per translation, e.g. to request a certain form of address
+    - Several strings can be translated at the same time (adjustable in the translator settings)
+    - See the [documentation](https://moddingforge.com/docs/sse-at/editor) for setup instructions and tips
+
+- **Glossary**
+    - Define your own terms and their translations in the translator settings
+    - The editor highlights untranslated strings that contain terms worth adding to the glossary
+
+- **Overhauled translation editor**
+    - Shows helpful context for each string, e.g. where it is used in the game, related strings and existing translations of similar strings
+    - Automatic checks warn about missing placeholders, ignored glossary terms and unknown words - including filters and quick fixes
+    - Identical strings can be kept in sync, so you only have to translate them once
+    - Select a part of a text to (re)translate only that part
+    - Compare a new machine translation with the previous one and reliably undo changes with Ctrl+Z
+    - Navigate through the visible strings directly from within the edit dialog
+
+- **Completely redesigned user interface**
+    - New look for the entire app with improved light and dark modes; SSE-AT now follows your system setting by default
+    - Filter mod files, translations and strings by their status
+    - SSE-AT remembers window sizes, filters and selected views between sessions
+
+- **New alerts window**
+    - Problems that occur during scans, downloads and other longer tasks are now collected in one place instead of being hidden in the log
+    - Accessible via a button in the upper right corner of the window that appears as soon as there is something to review
+
+## Other changes
+
+- The Nexus Mods login is now optional; if you only translate mods by yourself, you can skip it in the setup or disable it in the settings
+- The modlist scan is about twice as fast
+- The modlist scan now checks whether installed translations are complete and marks mod files with unfinished translations as "Translation incomplete"
+- Creating a translation for a mod file now adds it to the existing translation of its mod instead of creating a separate one
+- Updating translations now keeps the translation of strings whose ID has changed in a mod update and marks them for review
+- Improved detection of strings that don't need a translation (e.g. strings consisting only of symbols or markup)
+- Add "Reload database from disk" button to apply changes made to translation files outside of SSE-AT
+- Improve compatibility with Mod Organizer 2 instances, especially ones using Root Builder
+- Updated German, Russian and Chinese localizations
+
+## Fixes
+
+- Fix creating a translation resetting strings marked as "No translation required"
+- Fix base game plugins not being ignored when they are installed as a mod
+- Fix imported translations including mod files without any strings
+- Fix list of translations not updating after renaming a translation
+- Fix "Open in Explorer" for paths containing spaces
+
+## Removed Features
+
+- **Spell checker** in the editor (replaced by the new translation checks)
+- **Manual entry of the Nexus Mods API key** (login via the embedded browser instead)
+- **Import of legacy `.ats` translation files** from SSE-AT v1/v2
+
 # v3.2.7 (Hotfix)
 
 - Replace Chromium Embedded Framework with webview2 (Edge WebView)
