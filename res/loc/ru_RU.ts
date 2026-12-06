@@ -1681,12 +1681,12 @@ Please drag this folder to your modlist in MO2 or Vortex and ensure that Dynamic
     </message>
     <message>
         <location filename="src/ui/main_page/main_page.py" line="508"/>
-        <source>Open output mod in Explorer</source>
+        <source>Open in Explorer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="src/ui/main_page/main_page.py" line="511"/>
-        <source>Open DSD modpage on Nexus Mods</source>
+        <source>Open DSD modpage</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
