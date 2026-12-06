@@ -9,7 +9,7 @@ LICENSES: dict[str, str] = {
     "qtpy": "https://github.com/spyder-ide/qtpy/blob/master/LICENSE.txt",
     "PySide6": "https://code.qt.io/cgit/pyside/pyside-setup.git/tree/LICENSES?h=6.6.1",
     "qtawesome": "https://github.com/spyder-ide/qtawesome/blob/master/LICENSE.txt",
-    "nuitka": "https://github.com/Nuitka/Nuitka/blob/develop/LICENSE.txt",
+    "cx_Freeze": "https://github.com/marcelotduarte/cx_Freeze/blob/main/LICENSE.md",
     "requests": "https://github.com/psf/requests/blob/main/LICENSE",
     "jstyleson": "https://github.com/linjackson78/jstyleson/blob/master/LICENSE",
     "semantic-version": "https://github.com/rbarrois/python-semanticversion/blob/master/LICENSE",

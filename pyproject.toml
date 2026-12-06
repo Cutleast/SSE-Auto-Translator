@@ -34,7 +34,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "nuitka",
+    "cx-freeze",
     "pyright",
     "pytest",
     "pytest-cov",

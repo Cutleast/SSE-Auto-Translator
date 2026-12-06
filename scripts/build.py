@@ -9,16 +9,22 @@ import logging
 import re
 import shutil
 from pathlib import Path
-from typing import Optional, override
+from typing import Any, Optional, override
 
 from build_webview2_helper import build_helper
-from cutleast_core_lib.builder.backends.nuitka_backend import NuitkaBackend
+from cutleast_core_lib.builder.backends.cx_freeze_backend import CxFreezeBackend
 from cutleast_core_lib.builder.build_config import BuildConfig
 from cutleast_core_lib.builder.build_metadata import BuildMetadata
 from cutleast_core_lib.builder.builder import Builder
 
+QT_FOLDER: Path = Path("lib") / "PySide6"
+"""The folder within the dist folder that contains the bundled Qt files."""
 
-class Backend(NuitkaBackend):
+QT_PLUGINS_FOLDER: Path = QT_FOLDER / "plugins"
+"""The folder within the dist folder that contains the bundled Qt plugins."""
+
+
+class Backend(CxFreezeBackend):
     """
     Backend that injects the project version into the app module, excludes unused Qt
     modules and ships the native WebView2 login helper with the executable.
@@ -28,33 +34,36 @@ class Backend(NuitkaBackend):
     VERSION_PATTERN: re.Pattern[str] = re.compile(r'(?<=APP_VERSION: str = ")[^"]+(?=")')
 
     EXCLUDED_QT_MODULES: list[str] = [
-        "PySide6.QtWebEngine*",
-        "PySide6.QtQuick*",
-        "PySide6.QtQml*",
+        "PySide6.QtWebEngineCore",
+        "PySide6.QtWebEngineQuick",
+        "PySide6.QtWebEngineWidgets",
+        "PySide6.QtQuick",
+        "PySide6.QtQuick3D",
+        "PySide6.QtQuickControls2",
+        "PySide6.QtQuickTest",
+        "PySide6.QtQuickWidgets",
+        "PySide6.QtQml",
         "PySide6.QtWebView",
+        "PySide6.QtDataVisualization",
     ]
-    """Qt modules that are not used since the login runs in the native helper."""
+    """
+    Qt modules that are not used, especially since the login runs in the native helper.
+    """
 
     __helper_folder: Path
 
     @override
-    def get_additional_args(
+    def get_additional_build_options(
         self,
         main_module: Path,
         exe_stem: str,
-        icon_path: Path | None,
+        icon_path: Optional[Path],
         metadata: BuildMetadata,
-    ) -> list[str]:
-        return [
-            "--include-package=bethkit",
-            "--include-package-data=bethkit",
-            "--include-package-data=bethkit:bethkit_ffi.dll",
-            "--include-package=openai",
-            "--include-package-data=openai",
-            "--include-package=winrt",
-            "--include-package-data=winrt",
-            f"--nofollow-import-to={','.join(Backend.EXCLUDED_QT_MODULES)}",
-        ]
+    ) -> dict[str, Any]:
+        return {
+            "packages": ["bethkit", "openai", "winrt"],
+            "excludes": Backend.EXCLUDED_QT_MODULES,
+        }
 
     @override
     def preprocess_source(self, source_folder: Path, metadata: BuildMetadata) -> None:
@@ -93,11 +102,16 @@ if __name__ == "__main__":
         ext_resources_json=Path("res") / "ext_resources.json",
         icon_path=Path("res") / "icons" / "icon.ico",
         delete_list=[
-            Path("Qt6DataVisualization.dll"),
-            Path("Qt6Pdf.dll"),
-            Path("Qt6VirtualKeyboard.dll"),
-            Path("libcrypto-3.dll"),
-            Path("PySide6") / "QtDataVisualization.pyd",
+            QT_FOLDER / "Qt6DataVisualization.dll",
+            QT_FOLDER / "Qt6Pdf.dll",
+            QT_FOLDER / "Qt6Qml.dll",
+            QT_FOLDER / "Qt6QmlMeta.dll",
+            QT_FOLDER / "Qt6QmlModels.dll",
+            QT_FOLDER / "Qt6QmlWorkerScript.dll",
+            QT_FOLDER / "Qt6Quick.dll",
+            QT_FOLDER / "Qt6VirtualKeyboard.dll",
+            QT_PLUGINS_FOLDER / "imageformats" / "qpdf.dll",
+            QT_PLUGINS_FOLDER / "platforminputcontexts" / "qtvirtualkeyboardplugin.dll",
         ],
     )
     backend = Backend()
