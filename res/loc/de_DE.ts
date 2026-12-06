@@ -1092,18 +1092,18 @@ Wenn du keinen Nexus Mods Premium Account hast, muss SSE-AT mit &quot;Mod Manage
 <context>
     <name>Editor</name>
     <message>
-        <location filename="src/core/editor/editor.py" line="266"/>
+        <location filename="src/core/editor/editor.py" line="267"/>
         <source>Translating with API...</source>
         <translation>Wird mit API übersetzt...</translation>
     </message>
     <message>
-        <location filename="src/core/editor/editor.py" line="704"/>
+        <location filename="src/core/editor/editor.py" line="705"/>
         <source>Collecting glossary term candidates...</source>
         <translation>Glossarkandidaten werden gesammelt...</translation>
     </message>
     <message>
-        <location filename="src/core/editor/editor.py" line="839"/>
-        <location filename="src/core/editor/editor.py" line="856"/>
+        <location filename="src/core/editor/editor.py" line="840"/>
+        <location filename="src/core/editor/editor.py" line="857"/>
         <source>Running translation diagnostics...</source>
         <translation>Übersetzungsdiagnosen werden durchgeführt...</translation>
     </message>

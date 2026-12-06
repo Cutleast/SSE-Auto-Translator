@@ -1090,18 +1090,18 @@ If you don’t have a Nexus Mods Premium account SSE-AT must be linked to &quot;
 <context>
     <name>Editor</name>
     <message>
-        <location filename="src/core/editor/editor.py" line="266"/>
+        <location filename="src/core/editor/editor.py" line="267"/>
         <source>Translating with API...</source>
         <translation>使用 API 翻译中...</translation>
     </message>
     <message>
-        <location filename="src/core/editor/editor.py" line="704"/>
+        <location filename="src/core/editor/editor.py" line="705"/>
         <source>Collecting glossary term candidates...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/core/editor/editor.py" line="839"/>
-        <location filename="src/core/editor/editor.py" line="856"/>
+        <location filename="src/core/editor/editor.py" line="840"/>
+        <location filename="src/core/editor/editor.py" line="857"/>
         <source>Running translation diagnostics...</source>
         <translation type="unfinished"></translation>
     </message>

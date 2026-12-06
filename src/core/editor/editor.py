@@ -161,6 +161,7 @@ class Editor(QObject):
             for mod_file_path, strings in self.__strings.items()
         }
         self.__translation.save()
+        self.__database.changed_signal.emit(self.__translation)
 
         self.log.info(f"Saved translation '{self.__translation.name}'.")
         self.__changes_pending = False
