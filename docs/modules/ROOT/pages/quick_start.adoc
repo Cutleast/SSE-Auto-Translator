@@ -1,4 +1,5 @@
 = Quick Start & Basic Usage
+:experimental:
 
 Follow these steps to translate a mod list with all translations that are either Vanilla or available online (link:https://www.nexusmods.com[Nexus Mods] or link:https://www.confrerie-des-traducteurs.fr[La Confrérie des Traducteurs] for French translations).
 
@@ -22,31 +23,29 @@ image::setup_introduction.png[]
 +
 NOTE: If SSE-AT is localized for your system language, it will appear in it upon the first launch. This can later be changed under _File_ > _Settings_ > _App Settings_ > _App language_.
 
-. Click on _Next_ to continue. On the second page, you choose the language that you want your game to have. Then you setup your Nexus Mods API key which you can do in two ways: You can login to Nexus Mods via your Browser or enter your API key manually in case the Browser method somehow fails.
+. Click on _Next_ to continue. On the second page, you choose the language that you want your game to have. Then you can login to your Nexus Mods account, so that SSE-AT can search and download translations for you.
 +
 .The second page contains the language selection and the translation provider setup.
 image::setup_initial_setup.png[]
 +
-.The Nexus Mods API key is successfully setup and the "Next" button is enabled.
-image::setup_initial_setup_done.png[]
-+
 [NOTE]
 ====
-.Read this if you have issues with the Browser method.
-[%collapsible]
-=====
-. Open link:https://www.nexusmods.com/settings/api-keys[this] page in your web browser.
-. Scroll down to *SSE Auto Translator* and click on "Request Api Key". The API key is now copied to your clipboard.
-. Go back to SSE-AT and go to the "Manual Setup" tab.
-. Click on the paste button of the API key field.
-. Click on "Check API key" to validate the API key.
+If you don't plan to download any translations, you can also skip the Nexus Mods login by deactivating the checkbox:
 
-image::setup_manual_api_key.png[]
-
-.The area should now be greyed-out and the button is labelled "API key is valid!".
-image::setup_manual_api_key_valid.png[]
-=====
+image::setup_initial_setup_nxm_disabled.png[]
 ====
++
+--
+.. Click on the login button to open a new browser login:
++
+image::nxm_browser_login.png[]
+.. Enter your credentials and click on btn:[Authorise]:
++
+image::nxm_browser_sso.png[]
+--
++
+.The Nexus Mods login is complete and the "Next" button is enabled.
+image::setup_initial_setup_done.png[]
 
 . When you are done, the _Next_ button should be active. Click on it to continue to the next page.
 . The last page is for selecting the mod list that you want to translate. When you are done, click on "Next" to finish the setup.
@@ -58,13 +57,13 @@ SSE-AT will now load your mod list which can take a couple of minutes, depending
 +
 .This dialog will appear more often throughout SSE-AT and displays the progress and status of the current running process.
 image::loading_modlist.png[]
-+ 
++
 image::scanning_for_translatable_mod_files.png[]
-+ 
++
 You should now see this window:
 +
 .The main page of SSE-AT displays your mod list and your installed translations. The label at the top right corner displays the total number of mod files that were found by SSE-AT.
-image::initial_main_page.png[]
+image::main_page_initial.png[]
 
 . The first thing we want to do is to scan our mod list for mods that require a translation. This also imports translations that may already be installed. Do this by clicking on the highlighted image:detect_lang.svg[width=24px,height=24px] _Scan modlist_ button in the tool bar in the top left area of the window.
 +
@@ -80,7 +79,15 @@ You can close the popup by clicking on _Ok_.
 Returning to the main window, we can now see that SSE-AT automatically generated translations for all xref:glossary.adoc#_mod_file[mod files] that only had xref:glossary.adoc#_string[strings] from the Vanilla game - these auto-generated translations are the so-called __database translations__.
 +
 .The "Translations" panel on the right-hand side now displays a whole list of automatically generated translations.
-image::modlist_scan_main_page.png[]
+image::main_page_after_modlist_scan.png[]
++
+[TIP]
+====
+If any issues or warnings occured during the scan, SSE-AT displays an alert button in the upper right corner of the window.
+Clicking on it opens a window that looks like this:
+
+image::modlist_scan_alerts.png[]
+====
 
 . SSE-AT now knows which mods require a translation. We now want to search online (as previously mentioned on Nexus Mods (and CDT for French translations)) for translations that are available to download and we can do this by clicking on the now highlighted image:scan_online.svg[width=24px,height=24px] _Scan online_ button in the same tool bar right next to the _Scan modlist_ button we previously clicked.
 +
@@ -93,10 +100,15 @@ Again, after the scan is finished, the scan result is displayed as before:
 image::online_scan_result.png[]
 +
 When we now return to the main window, we can see that all mod files with strings are now marked in green, blue or red:
-
++
+--
 ** [.green]#*Green*# means that a *translation is installed* for the mod file.
 ** [.blue]#*Blue*# means that a *translation is available* for the mod file.
 ** [.red]#*Red*# means that there is *no translation available* for the mod file.
+--
++
+.Again: the alerts window displays warnings that occured during the online scan. In this particular screenshot, the alerts occured because of an error on Nexus' end. Please do not report them to me.
+image::online_scan_alerts.png[]
 
 [start=9]
 . Now that we know which mods have translations available, we want to select and download them. Do this by clicking on the now highlighted image:download_translations.svg[width=24px,height=24px] _Download available translations_ button once again in the very same tool bar.
@@ -167,9 +179,16 @@ SSE-AT will now start to download all selected translations. Go to the "Download
 .SSE-AT is now downloading and installing all translations (if you have NM Premium).
 image::downloading_translations.png[]
 
-[NOTE]
+[TIP]
 ====
-Some downloads may still fail with this error:
+SSE-AT will display a toast at the bottom of your screen, when all downloads are finished:
+
+image::toast_all_downloads_finished.png[]
+====
+
+[CAUTION]
+====
+Some downloads may fail with this error:
 
 image::incompatible_translation_tooltip.png[]
 

@@ -13,6 +13,18 @@ You can edit a string by making a double click on it.
 
 TIP: Click on the images to view them in full size.
 
+[IMPORTANT]
+====
+After opening a translation in the editor, SSE-AT will build a translation context for all its translatable strings.
+
+image::translation_editor_building_context.png[]
+
+The translation context includes similar strings and contextual  information from the respective mod file where available and is currently being built for all strings of the translation. +
+Depending on the translation size, this may take a bit of time.
+
+You can cancel this any time you want, but note that without the full context, operations like editing strings and machine translations may initially take a bit longer.
+====
+
 [TIP]
 ====
 Move your mouse over the number of strings or the colored bar beneath the search bar to get a breakdown of the translation state of your translation:

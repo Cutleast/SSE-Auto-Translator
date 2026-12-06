@@ -1,9 +1,9 @@
 <p align="center">
-<img src="https://i.imgur.com/exiipaG.png" width="1000px" />
+<img src="docs/modules/ROOT/assets/images/header_transparent.png" width="1000px" />
 <br>
 <a href="https://discord.gg/pqEHdWDf8z"><img src="https://i.imgur.com/VMdA0q7.png" height="60px"/> </a>
 <a href="https://www.nexusmods.com/skyrimspecialedition/mods/111491"><img src="https://i.imgur.com/STsBXT6.png" height="60px"/> </a>
-<a href="https://docs.moddingforge.com/sse-at"><img src="https://i.imgur.com/NFNG8Tb.png" height="60px"/> </a>
+<a href="https://moddingforge.com/docs/sse-at"><img src="https://i.imgur.com/NFNG8Tb.png" height="60px"/> </a>
 <a href="https://ko-fi.com/cutleast"><img src="https://i.imgur.com/KcPrhK5.png" height="60px"/> </a>
 <br>
 </p>
@@ -14,19 +14,19 @@ SSE Auto Translator is a standalone Windows app that allows you to translate ent
 
 ## Usage
 
-See [Documentation > Quick Start & Basic Usage](https://docs.moddingforge.com/sse-at/quick_start.html).
+See [Documentation > Quick Start & Basic Usage](https://moddingforge.com/docs/sse-at/quick_start.html).
 
 ## Features
 
-See [Documentation > Introduction](https://docs.moddingforge.com/sse-at/index.html#_features) for a full list of features.
+See [Documentation > Introduction](https://moddingforge.com/docs/sse-at/index.html#_features) for a full list of features.
 
 ## Limitations
 
-See [Documentation > Introduction](https://docs.moddingforge.com/sse-at/index.html#_limitations) for a full list of limitations.
+See [Documentation > Introduction](https://moddingforge.com/docs/sse-at/index.html#_limitations) for a full list of limitations.
 
 ## FAQ
 
-See [Documentation > FAQs](https://docs.moddingforge.com/sse-at/faqs.html) for a full list of frequently asked questions.
+See [Documentation > FAQs](https://moddingforge.com/docs/sse-at/faqs.html) for a full list of frequently asked questions.
 
 ## Contributing
 
@@ -48,7 +48,7 @@ If you encountered an issue/error or you have a suggestion, create an issue unde
 #### 2. Execute from source
 
 1. Open terminal in repository folder
-2. Execute main file with uv: `uv run src\main.py`
+2. Execute main file: `run.bat`
 
 #### 3. Compile and build executable
 
