@@ -151,17 +151,17 @@
 <context>
     <name>ApiSetup</name>
     <message>
-        <location filename="src/ui/widgets/api_setup.py" line="69"/>
+        <location filename="src/ui/widgets/api_setup.py" line="65"/>
         <source>In order to get translations from Nexus Mods this tool needs access to the Nexus Mods API and website. Login to Nexus Mods via your browser to grant access.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/ui/widgets/api_setup.py" line="80"/>
+        <location filename="src/ui/widgets/api_setup.py" line="76"/>
         <source>Click here to login to Nexus Mods via browser</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/ui/widgets/api_setup.py" line="102"/>
+        <location filename="src/ui/widgets/api_setup.py" line="94"/>
         <source>Successfully logged into Nexus Mods</source>
         <translation type="unfinished"></translation>
     </message>
@@ -169,40 +169,40 @@
 <context>
     <name>App</name>
     <message>
-        <location filename="src/app.py" line="253"/>
+        <location filename="src/app.py" line="239"/>
         <source>No Nexus Mods API available</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/app.py" line="255"/>
+        <location filename="src/app.py" line="241"/>
         <source>No Nexus Mods API is available. Online features might be limited.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/app.py" line="345"/>
+        <location filename="src/app.py" line="321"/>
         <source>Nexus Mods disabled</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/app.py" line="347"/>
+        <location filename="src/app.py" line="323"/>
         <source>The login to Nexus Mods was cancelled, so Nexus Mods has been disabled. You can enable it again in the user settings.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/app.py" line="365"/>
-        <location filename="src/app.py" line="384"/>
+        <location filename="src/app.py" line="341"/>
+        <location filename="src/app.py" line="360"/>
         <source>Path Limit Enabled</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/app.py" line="367"/>
+        <location filename="src/app.py" line="343"/>
         <source>The NTFS path length limit is enabled and paths longer than 255 characters will cause issues. Would you like to disable it now (admin rights may be required)? A reboot is required for this to take effect.
 
 You can always disable it later under Help &gt; Fix Windows Path Limit.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/app.py" line="386"/>
+        <location filename="src/app.py" line="362"/>
         <source>The NTFS path length limit is enabled and paths longer than 255 characters will cause issues. Would you like to disable it now (admin rights may be required)? A reboot is required for this to take effect.
 
 You can disable it under Help &gt; Fix Windows Path Limit.</source>
@@ -4703,7 +4703,7 @@ F4: Reset string</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/ui/settings/user_settings.py" line="275"/>
+        <location filename="src/ui/settings/user_settings.py" line="271"/>
         <source>A login to Nexus Mods is required for using Nexus Mods! Login to Nexus Mods or disable it.</source>
         <translation type="unfinished"></translation>
     </message>

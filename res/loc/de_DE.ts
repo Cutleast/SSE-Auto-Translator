@@ -151,17 +151,17 @@
 <context>
     <name>ApiSetup</name>
     <message>
-        <location filename="src/ui/widgets/api_setup.py" line="69"/>
+        <location filename="src/ui/widgets/api_setup.py" line="65"/>
         <source>In order to get translations from Nexus Mods this tool needs access to the Nexus Mods API and website. Login to Nexus Mods via your browser to grant access.</source>
         <translation>Um Übersetzungen von Nexus Mods zu erhalten, benötigt dieses Tool Zugriff auf die Nexus Mods-API und -Website. Melde dich über deinen Browser bei Nexus Mods an, um den Zugriff zu gewähren.</translation>
     </message>
     <message>
-        <location filename="src/ui/widgets/api_setup.py" line="80"/>
+        <location filename="src/ui/widgets/api_setup.py" line="76"/>
         <source>Click here to login to Nexus Mods via browser</source>
         <translation>Hier klicken, um dich im Browser bei Nexus Mods anzumelden</translation>
     </message>
     <message>
-        <location filename="src/ui/widgets/api_setup.py" line="102"/>
+        <location filename="src/ui/widgets/api_setup.py" line="94"/>
         <source>Successfully logged into Nexus Mods</source>
         <translation>Erfolgreich bei Nexus Mods angemeldet</translation>
     </message>
@@ -169,33 +169,33 @@
 <context>
     <name>App</name>
     <message>
-        <location filename="src/app.py" line="253"/>
+        <location filename="src/app.py" line="239"/>
         <source>No Nexus Mods API available</source>
         <translation>Keine Nexus-Mods-API verfügbar</translation>
     </message>
     <message>
-        <location filename="src/app.py" line="255"/>
+        <location filename="src/app.py" line="241"/>
         <source>No Nexus Mods API is available. Online features might be limited.</source>
         <translation>Es steht keine Nexus Mods-API zur Verfügung. Die Online-Funktionen sind möglicherweise eingeschränkt.</translation>
     </message>
     <message>
-        <location filename="src/app.py" line="345"/>
+        <location filename="src/app.py" line="321"/>
         <source>Nexus Mods disabled</source>
         <translation>Nexus Mods deaktiviert</translation>
     </message>
     <message>
-        <location filename="src/app.py" line="347"/>
+        <location filename="src/app.py" line="323"/>
         <source>The login to Nexus Mods was cancelled, so Nexus Mods has been disabled. You can enable it again in the user settings.</source>
         <translation>Die Anmeldung bei Nexus Mods wurde abgebrochen, daher wurde Nexus Mods deaktiviert. Du kannst es in den Benutzereinstellungen wieder aktivieren.</translation>
     </message>
     <message>
-        <location filename="src/app.py" line="365"/>
-        <location filename="src/app.py" line="384"/>
+        <location filename="src/app.py" line="341"/>
+        <location filename="src/app.py" line="360"/>
         <source>Path Limit Enabled</source>
         <translation>Pfadlängenbegrenzung aktiviert</translation>
     </message>
     <message>
-        <location filename="src/app.py" line="367"/>
+        <location filename="src/app.py" line="343"/>
         <source>The NTFS path length limit is enabled and paths longer than 255 characters will cause issues. Would you like to disable it now (admin rights may be required)? A reboot is required for this to take effect.
 
 You can always disable it later under Help &gt; Fix Windows Path Limit.</source>
@@ -204,7 +204,7 @@ You can always disable it later under Help &gt; Fix Windows Path Limit.</source>
 Du kannst diese Beschränkung später unter Hilfe &gt; Windows-Pfadlängenbegrenzung beheben deaktivieren.</translation>
     </message>
     <message>
-        <location filename="src/app.py" line="386"/>
+        <location filename="src/app.py" line="362"/>
         <source>The NTFS path length limit is enabled and paths longer than 255 characters will cause issues. Would you like to disable it now (admin rights may be required)? A reboot is required for this to take effect.
 
 You can disable it under Help &gt; Fix Windows Path Limit.</source>
@@ -4719,7 +4719,7 @@ F4: String zurücksetzen</translation>
         <translation>BSA-Archive parsen (Dies kann den Start der App, je nach Größe deiner Modliste, verlangsamen!)</translation>
     </message>
     <message>
-        <location filename="src/ui/settings/user_settings.py" line="275"/>
+        <location filename="src/ui/settings/user_settings.py" line="271"/>
         <source>A login to Nexus Mods is required for using Nexus Mods! Login to Nexus Mods or disable it.</source>
         <translation>Für die Verwendung von Nexus Mods ist eine Anmeldung erforderlich! Melde dich bei Nexus Mods an oder deaktiviere es.</translation>
     </message>
