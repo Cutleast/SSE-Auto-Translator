@@ -122,7 +122,7 @@ class MainWindow(ExtendedMainWindow):
         self.__init_tab_widget()
         self.__init_status_bar()
 
-        self.resize(1500, 800)
+        self.resize(1650, 950)
 
     def __init_menu_bar(self) -> None:
         from app import App
