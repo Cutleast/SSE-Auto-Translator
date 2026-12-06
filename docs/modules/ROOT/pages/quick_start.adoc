@@ -110,7 +110,7 @@ When we now return to the main window, we can see that all mod files with string
 .Again: the alerts window displays warnings that occured during the online scan. In this particular screenshot, the alerts occured because of an error on Nexus' end. Please do not report them to me.
 image::online_scan_alerts.png[]
 
-[start=9]
+[start=10]
 . Now that we know which mods have translations available, we want to select and download them. Do this by clicking on the now highlighted image:download_translations.svg[width=24px,height=24px] _Download available translations_ button once again in the very same tool bar.
 +
 .SSE-AT now collects all translation files and their metadata that are available to download. This can take a couple of minutes.
