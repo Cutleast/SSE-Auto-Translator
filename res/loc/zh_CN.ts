@@ -1687,13 +1687,13 @@ Please drag this folder to your modlist in MO2 or Vortex and ensure that Dynamic
     </message>
     <message>
         <location filename="src/ui/main_page/main_page.py" line="508"/>
-        <source>Open output mod in Explorer</source>
-        <translation>在资源管理器中打开输出 Mod</translation>
+        <source>Open in Explorer</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="src/ui/main_page/main_page.py" line="511"/>
-        <source>Open DSD modpage on Nexus Mods</source>
-        <translation>在Nexus Mods上打开DSD页面</translation>
+        <source>Open DSD modpage</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="src/ui/main_page/main_page.py" line="544"/>

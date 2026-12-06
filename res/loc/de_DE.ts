@@ -1695,13 +1695,13 @@ Bitte ziehe diesen Ordner in deine Modliste in MO2 oder Vortex und stelle sicher
     </message>
     <message>
         <location filename="src/ui/main_page/main_page.py" line="508"/>
-        <source>Open output mod in Explorer</source>
-        <translation>Output-Mod im Explorer öffnen</translation>
+        <source>Open in Explorer</source>
+        <translation>Im Explorer öffnen</translation>
     </message>
     <message>
         <location filename="src/ui/main_page/main_page.py" line="511"/>
-        <source>Open DSD modpage on Nexus Mods</source>
-        <translation>DSD auf Nexus Mods öffnen</translation>
+        <source>Open DSD modpage</source>
+        <translation>DSD-Modseite öffnen</translation>
     </message>
     <message>
         <location filename="src/ui/main_page/main_page.py" line="544"/>

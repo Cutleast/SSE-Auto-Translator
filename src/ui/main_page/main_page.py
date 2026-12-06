@@ -505,10 +505,10 @@ class MainPageWidget(QWidget):
         )
         message_box.button(QMessageBox.StandardButton.Ok).setText(self.tr("Ok"))
         message_box.button(QMessageBox.StandardButton.Help).setText(
-            self.tr("Open output mod in Explorer")
+            self.tr("Open in Explorer")
         )
         btn: QAbstractButton = message_box.button(QMessageBox.StandardButton.Open)
-        btn.setText(self.tr("Open DSD modpage on Nexus Mods"))
+        btn.setText(self.tr("Open DSD modpage"))
         btn.clicked.disconnect()
         btn.clicked.connect(
             lambda: webbrowser.open(
