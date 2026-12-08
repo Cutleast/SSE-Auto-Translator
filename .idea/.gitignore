@@ -9,3 +9,6 @@
 /copilot*.xml
 # Contains the machine-specific Python interpreter name
 /misc.xml
+# Personal plugin settings
+/discord.xml
+/mcpServer.xml

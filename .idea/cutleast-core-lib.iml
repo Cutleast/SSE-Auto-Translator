@@ -3,6 +3,8 @@
   <component name="NewModuleRootManager">
     <content url="file://$MODULE_DIR$/core-lib">
       <sourceFolder url="file://$MODULE_DIR$/core-lib/src" isTestSource="false" />
+      <excludeFolder url="file://$MODULE_DIR$/core-lib/.venv" />
+      <excludeFolder url="file://$MODULE_DIR$/core-lib/tests/data/test_project" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
