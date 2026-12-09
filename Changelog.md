@@ -1,3 +1,9 @@
+# v3.3.1 (Hotfix)
+
+**RECOMMENDED** when updating from v2.x: Because of a change to how SSE-AT is built, it is strongly recommended to delete everything **but** the `data` folder of your existing SSE-AT installation before updating. Your user data is kept in `data`.
+
+- Fix crash when certain Window Runtimes are missing
+
 # v3.3.0
 
 This update focuses on creating and editing translations: SSE-AT can now translate with AI language models, the translation editor got a major overhaul and the entire app has a new look.

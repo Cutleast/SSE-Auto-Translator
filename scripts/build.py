@@ -61,8 +61,11 @@ class Backend(CxFreezeBackend):
         metadata: BuildMetadata,
     ) -> dict[str, Any]:
         return {
-            "packages": ["bethkit", "openai", "winrt"],
+            "packages": ["bethkit", "openai"],
             "excludes": Backend.EXCLUDED_QT_MODULES,
+            # extracts `lib/library.zip` into `lib/` because nested archives interfere
+            # with some automated checks
+            "no_compress": True,
         }
 
     @override
