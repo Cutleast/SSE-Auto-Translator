@@ -61,7 +61,7 @@ class Backend(CxFreezeBackend):
         metadata: BuildMetadata,
     ) -> dict[str, Any]:
         return {
-            "packages": ["bethkit", "openai", "winrt"],
+            "packages": ["bethkit", "openai"],
             "excludes": Backend.EXCLUDED_QT_MODULES,
         }
 
