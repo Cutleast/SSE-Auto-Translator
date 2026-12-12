@@ -275,6 +275,36 @@ class TestStringUtils(CoreTest):
             f"<{string_to_update}> and <{expected_string}> differ!"
         )
 
+    def test_match_strings_ignores_untranslated_database_strings(self) -> None:
+        """
+        Tests that `StringUtils.match_strings()` does not use database strings without
+        a translation (see issue #224).
+        """
+
+        # given
+        string_to_update = PluginString(
+            form_id="00000D01|Test.esp",
+            type="WEAP FULL",
+            original="Iron Sword",
+            string="Iron Sword",
+            status=StringStatus.TranslationRequired,
+        )
+        database_strings: StringList = [
+            PluginString(
+                form_id="00000D01|Test.esp",
+                type="WEAP FULL",
+                original="Iron Sword",
+                status=StringStatus.TranslationRequired,
+            ),
+        ]
+
+        # when
+        StringUtils.match_strings([string_to_update], database_strings)
+
+        # then
+        assert string_to_update.string == "Iron Sword"
+        assert string_to_update.status == StringStatus.TranslationRequired
+
     def test_update_string_list_keeps_no_translation_required_status(self) -> None:
         """
         Tests that `StringUtils.update_string_list()` keeps the status of added strings

@@ -1089,13 +1089,13 @@ If you don’t have a Nexus Mods Premium account SSE-AT must be linked to &quot;
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/core/editor/editor.py" line="705"/>
+        <location filename="src/core/editor/editor.py" line="707"/>
         <source>Collecting glossary term candidates...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/core/editor/editor.py" line="840"/>
-        <location filename="src/core/editor/editor.py" line="857"/>
+        <location filename="src/core/editor/editor.py" line="842"/>
+        <location filename="src/core/editor/editor.py" line="859"/>
         <source>Running translation diagnostics...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3956,42 +3956,42 @@ Click on &quot;Show details&quot; to view used filter.</source>
 <context>
     <name>TranslationGlossary</name>
     <message>
-        <location filename="src/core/translation_context/glossary.py" line="72"/>
+        <location filename="src/core/translation_context/glossary.py" line="71"/>
         <source>Custom</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/core/translation_context/glossary.py" line="74"/>
+        <location filename="src/core/translation_context/glossary.py" line="73"/>
         <source>Current mod</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/core/translation_context/glossary.py" line="76"/>
+        <location filename="src/core/translation_context/glossary.py" line="75"/>
         <source>Database</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/core/translation_context/glossary.py" line="82"/>
+        <location filename="src/core/translation_context/glossary.py" line="81"/>
         <source>The term comes from the user-configured glossary.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/core/translation_context/glossary.py" line="87"/>
+        <location filename="src/core/translation_context/glossary.py" line="86"/>
         <source>The term comes from the currently edited translation.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/core/translation_context/glossary.py" line="92"/>
+        <location filename="src/core/translation_context/glossary.py" line="91"/>
         <source>The term comes from the translation database.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/core/translation_context/glossary.py" line="426"/>
+        <location filename="src/core/translation_context/glossary.py" line="424"/>
         <source>Collecting glossary terms...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/core/translation_context/glossary.py" line="452"/>
+        <location filename="src/core/translation_context/glossary.py" line="450"/>
         <source>Scanning for glossary terms...</source>
         <translation type="unfinished"></translation>
     </message>
