@@ -1097,13 +1097,13 @@ Wenn du keinen Nexus Mods Premium Account hast, muss SSE-AT mit &quot;Mod Manage
         <translation>Wird mit API übersetzt...</translation>
     </message>
     <message>
-        <location filename="src/core/editor/editor.py" line="705"/>
+        <location filename="src/core/editor/editor.py" line="707"/>
         <source>Collecting glossary term candidates...</source>
         <translation>Glossarkandidaten werden gesammelt...</translation>
     </message>
     <message>
-        <location filename="src/core/editor/editor.py" line="840"/>
-        <location filename="src/core/editor/editor.py" line="857"/>
+        <location filename="src/core/editor/editor.py" line="842"/>
+        <location filename="src/core/editor/editor.py" line="859"/>
         <source>Running translation diagnostics...</source>
         <translation>Übersetzungsdiagnosen werden durchgeführt...</translation>
     </message>
@@ -3970,42 +3970,42 @@ Auf &quot;Mehr Details&quot; klicken, um den verwendeten Filter anzusehen.</tran
 <context>
     <name>TranslationGlossary</name>
     <message>
-        <location filename="src/core/translation_context/glossary.py" line="72"/>
+        <location filename="src/core/translation_context/glossary.py" line="71"/>
         <source>Custom</source>
         <translation>Benutzerdefiniert</translation>
     </message>
     <message>
-        <location filename="src/core/translation_context/glossary.py" line="74"/>
+        <location filename="src/core/translation_context/glossary.py" line="73"/>
         <source>Current mod</source>
         <translation>Aktuelle Mod</translation>
     </message>
     <message>
-        <location filename="src/core/translation_context/glossary.py" line="76"/>
+        <location filename="src/core/translation_context/glossary.py" line="75"/>
         <source>Database</source>
         <translation>Datenbank</translation>
     </message>
     <message>
-        <location filename="src/core/translation_context/glossary.py" line="82"/>
+        <location filename="src/core/translation_context/glossary.py" line="81"/>
         <source>The term comes from the user-configured glossary.</source>
         <translation>Der Begriff aus dem nutzerkonfigurierten Glossar.</translation>
     </message>
     <message>
-        <location filename="src/core/translation_context/glossary.py" line="87"/>
+        <location filename="src/core/translation_context/glossary.py" line="86"/>
         <source>The term comes from the currently edited translation.</source>
         <translation>Der Begriff kommt aus der aktuell bearbeiteten Übersetzung.</translation>
     </message>
     <message>
-        <location filename="src/core/translation_context/glossary.py" line="92"/>
+        <location filename="src/core/translation_context/glossary.py" line="91"/>
         <source>The term comes from the translation database.</source>
         <translation>Der Begriff kommt aus der Übersetzungsdatenbank.</translation>
     </message>
     <message>
-        <location filename="src/core/translation_context/glossary.py" line="426"/>
+        <location filename="src/core/translation_context/glossary.py" line="424"/>
         <source>Collecting glossary terms...</source>
         <translation>Glossarbegriffe werden gesammelt...</translation>
     </message>
     <message>
-        <location filename="src/core/translation_context/glossary.py" line="452"/>
+        <location filename="src/core/translation_context/glossary.py" line="450"/>
         <source>Scanning for glossary terms...</source>
         <translation>Nach Glossarbegriffen scannen...</translation>
     </message>

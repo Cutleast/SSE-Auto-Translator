@@ -501,7 +501,8 @@ class Editor(QObject):
         database_originals: dict[str, String] = {
             string.original: string
             for string in self.__database.strings
-            if string.status
+            if string.string is not None
+            and string.status
             in [
                 StringStatus.NoTranslationRequired,
                 StringStatus.TranslationComplete,
@@ -511,7 +512,8 @@ class Editor(QObject):
         database_strings: dict[str, String] = {
             string.id: string
             for string in self.__database.strings
-            if string.status
+            if string.string is not None
+            and string.status
             in [
                 StringStatus.NoTranslationRequired,
                 StringStatus.TranslationComplete,
