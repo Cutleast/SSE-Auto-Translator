@@ -8,7 +8,7 @@ from typing import Optional
 from cutleast_core_lib.ui.theme.manager import ThemeManager
 from cutleast_core_lib.ui.widgets.icon_button import IconButton
 from PySide6.QtCore import Qt, Signal
-from PySide6.QtGui import QFont, QKeySequence
+from PySide6.QtGui import QFont
 from PySide6.QtWidgets import (
     QHeaderView,
     QMessageBox,
@@ -244,11 +244,7 @@ class EditorPage(QSplitter):
             close_button = IconButton()
             close_button.setObjectName("list_close_button")
             IconProvider.bind_qta_icon(close_button, close_button.setIcon, "mdi6.close")
-            close_button.setToolTip(
-                self.tr("Close translation")
-                + "\t"
-                + QKeySequence("Ctrl+W").toString(QKeySequence.SequenceFormat.NativeText)
-            )
+            close_button.setToolTip(self.tr("Close translation") + "\tCtrl+W")
             close_button.setFocusPolicy(Qt.FocusPolicy.NoFocus)
 
             for modfile in sorted(translation.strings, key=lambda m: m.name.lower()):

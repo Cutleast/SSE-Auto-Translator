@@ -547,6 +547,9 @@ class EditorTab(QWidget):
             self.__strings_widget.get_selected_strings()
         )
 
+        if not selected_strings:
+            return
+
         if self.__user_data.translator_config.show_confirmation_dialogs:
             dialog = QDialog(QApplication.activeModalWidget())
             dialog.setWindowTitle(self.tr("Translate with API"))
