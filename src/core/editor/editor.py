@@ -290,9 +290,10 @@ class Editor(QObject):
             string.string.status = StringStatus.TranslationIncomplete
             string.diagnostics = None
             self.__update_string_diagnostics(string)
-            self.strings_changed.emit(strings)
-            self.strings_modified.emit()
-            self.log.info("API translation complete.")
+
+        self.strings_changed.emit(strings)
+        self.strings_modified.emit()
+        self.log.info("API translation complete.")
 
         affected_strings: list[EditorString] = self.__refresh_glossary_terms(
             strings
