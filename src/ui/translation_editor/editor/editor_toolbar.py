@@ -60,11 +60,11 @@ class EditorToolbar(QToolBar):
         self.__init_filter_actions()
 
     def __init_save_actions(self) -> None:
-        save_action = self.addAction(self.tr("Save"))
+        save_action: QAction = self.addAction(self.tr("Save") + "\tCtrl+S")
         IconProvider.bind_qta_icon(save_action, save_action.setIcon, "mdi6.content-save")
         save_action.triggered.connect(self.save_requested.emit)
 
-        export_action = self.addAction(self.tr("Export translation"))
+        export_action: QAction = self.addAction(self.tr("Export translation"))
         IconProvider.bind_qta_icon(export_action, export_action.setIcon, "mdi6.share")
         export_action.triggered.connect(self.export_requested.emit)
 
@@ -92,12 +92,15 @@ class EditorToolbar(QToolBar):
         )
         self.__search_and_replace_action.setDisabled(True)
 
-        self.__api_translation_action = self.addAction(self.tr("Translate with API"))
+        self.__api_translation_action = self.addAction(
+            self.tr("Translate with API") + "\tCtrl+F5"
+        )
         IconProvider.bind_qta_icon(
             self.__api_translation_action,
             self.__api_translation_action.setIcon,
             "mdi6.translate",
         )
+        self.__api_translation_action.setShortcut("Ctrl+F5")
         self.__api_translation_action.triggered.connect(
             self.api_translation_requested.emit
         )
