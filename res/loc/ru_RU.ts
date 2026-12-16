@@ -1089,13 +1089,13 @@ If you don’t have a Nexus Mods Premium account SSE-AT must be linked to &quot;
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/core/editor/editor.py" line="707"/>
+        <location filename="src/core/editor/editor.py" line="708"/>
         <source>Collecting glossary term candidates...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/core/editor/editor.py" line="842"/>
-        <location filename="src/core/editor/editor.py" line="859"/>
+        <location filename="src/core/editor/editor.py" line="843"/>
+        <location filename="src/core/editor/editor.py" line="860"/>
         <source>Running translation diagnostics...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1146,7 +1146,7 @@ If you don’t have a Nexus Mods Premium account SSE-AT must be linked to &quot;
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor_page.py" line="248"/>
+        <location filename="src/ui/translation_editor/editor_page.py" line="247"/>
         <source>Close translation</source>
         <translation type="unfinished"></translation>
     </message>
