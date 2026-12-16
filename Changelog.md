@@ -1,3 +1,13 @@
+# v3.3.2
+
+**RECOMMENDED** when updating from v2.x: Because of a change to how SSE-AT is built, it is strongly recommended to delete everything **but** the `data` folder of your existing SSE-AT installation before updating. Your user data is kept in `data`.
+
+- Add Ctrl+F5 shortcut to translate the selected strings with the translator API directly from the editor's string list
+- The toolbar no longer suggests the online scan as the next step when it is unavailable and suggests building the output instead
+- Fix editor freezing after translating a large number of strings with the translator API
+- Fix crash when the translation context is building due to inconsistent translation states
+- Fix importing translation archives whose filename contains special characters like "&"
+
 # v3.3.1 (Hotfix)
 
 **RECOMMENDED** when updating from v2.x: Because of a change to how SSE-AT is built, it is strongly recommended to delete everything **but** the `data` folder of your existing SSE-AT installation before updating. Your user data is kept in `data`.

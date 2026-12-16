@@ -289,3 +289,23 @@ class TestTranslationGlossary:
         assert glossary.has_term("dark brotherhood")
         assert not glossary.has_term("Riften")
         assert not glossary.has_term("Solitude")
+
+    def test_inconsistent_database_names_are_ignored(self) -> None:
+        """
+        Tests that names in the database with a "complete" status but without a
+        translation are ignored instead of raising an error (see issue #224).
+        """
+
+        # given
+        inconsistent_name: PluginString = TestTranslationGlossary.__create_name(
+            "Whiterun"
+        )
+        inconsistent_name.status = StringStatus.TranslationComplete
+
+        # when
+        glossary: TranslationGlossary = TestTranslationGlossary.__create_glossary(
+            {}, [inconsistent_name]
+        )
+
+        # then
+        assert not glossary.has_term("Whiterun")

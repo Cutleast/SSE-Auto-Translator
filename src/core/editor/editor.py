@@ -290,9 +290,10 @@ class Editor(QObject):
             string.string.status = StringStatus.TranslationIncomplete
             string.diagnostics = None
             self.__update_string_diagnostics(string)
-            self.strings_changed.emit(strings)
-            self.strings_modified.emit()
-            self.log.info("API translation complete.")
+
+        self.strings_changed.emit(strings)
+        self.strings_modified.emit()
+        self.log.info("API translation complete.")
 
         affected_strings: list[EditorString] = self.__refresh_glossary_terms(
             strings
@@ -501,7 +502,8 @@ class Editor(QObject):
         database_originals: dict[str, String] = {
             string.original: string
             for string in self.__database.strings
-            if string.status
+            if string.string is not None
+            and string.status
             in [
                 StringStatus.NoTranslationRequired,
                 StringStatus.TranslationComplete,
@@ -511,7 +513,8 @@ class Editor(QObject):
         database_strings: dict[str, String] = {
             string.id: string
             for string in self.__database.strings
-            if string.status
+            if string.string is not None
+            and string.status
             in [
                 StringStatus.NoTranslationRequired,
                 StringStatus.TranslationComplete,

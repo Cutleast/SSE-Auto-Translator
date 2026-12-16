@@ -298,7 +298,11 @@ class MainToolBar(QToolBar):
 
     def __on_modlist_scan_requested(self) -> None:
         self.modlist_scan_requested.emit()
-        self.__highlight_action(self.__online_scan_action)
+
+        if self.__online_scan_action.isEnabled():
+            self.__highlight_action(self.__online_scan_action)
+        else:
+            self.__highlight_action(self.__build_output_action)
 
     def __on_online_scan_requested(self) -> None:
         self.online_scan_requested.emit()

@@ -117,11 +117,24 @@ class StringUtils:
             f"{len(database_strings)} existing string(s)..."
         )
 
+        # Only translated strings are usable, otherwise the original text of the strings
+        # to update would be replaced with None.
+        valid_strings: StringList = [
+            string
+            for string in database_strings
+            if string.string is not None
+            and string.status
+            in [
+                StringStatus.NoTranslationRequired,
+                StringStatus.TranslationComplete,
+                StringStatus.NoneStatus,  # TODO: Remove when implementing issue #137
+            ]
+        ]
         db_strings_by_id: dict[str, String] = {
-            string.id: string for string in database_strings
+            string.id: string for string in valid_strings
         }
         db_strings_by_original: dict[str, String] = {
-            string.original: string for string in database_strings
+            string.original: string for string in valid_strings
         }
 
         matched: int = 0

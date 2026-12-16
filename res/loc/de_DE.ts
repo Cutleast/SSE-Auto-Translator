@@ -1097,13 +1097,13 @@ Wenn du keinen Nexus Mods Premium Account hast, muss SSE-AT mit &quot;Mod Manage
         <translation>Wird mit API übersetzt...</translation>
     </message>
     <message>
-        <location filename="src/core/editor/editor.py" line="705"/>
+        <location filename="src/core/editor/editor.py" line="708"/>
         <source>Collecting glossary term candidates...</source>
         <translation>Glossarkandidaten werden gesammelt...</translation>
     </message>
     <message>
-        <location filename="src/core/editor/editor.py" line="840"/>
-        <location filename="src/core/editor/editor.py" line="857"/>
+        <location filename="src/core/editor/editor.py" line="843"/>
+        <location filename="src/core/editor/editor.py" line="860"/>
         <source>Running translation diagnostics...</source>
         <translation>Übersetzungsdiagnosen werden durchgeführt...</translation>
     </message>
@@ -1154,7 +1154,7 @@ Wenn du keinen Nexus Mods Premium Account hast, muss SSE-AT mit &quot;Mod Manage
         <translation>Ja</translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor_page.py" line="248"/>
+        <location filename="src/ui/translation_editor/editor_page.py" line="247"/>
         <source>Close translation</source>
         <translation>Übersetzung schließen</translation>
     </message>
@@ -1194,12 +1194,12 @@ Du kannst diesen Vorgang jederzeit abbrechen, beachte jedoch, dass Vorgänge wie
         <translation>Groß-/Kleinschreibung beachten</translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/editor_tab.py" line="552"/>
+        <location filename="src/ui/translation_editor/editor/editor_tab.py" line="555"/>
         <source>Translate with API</source>
         <translation>Mit der API übersetzen</translation>
     </message>
     <message numerus="yes">
-        <location filename="src/ui/translation_editor/editor/editor_tab.py" line="559"/>
+        <location filename="src/ui/translation_editor/editor/editor_tab.py" line="562"/>
         <source>Are you sure you want to translate %n string via translator API?
 Depending on the translator API this can raise unexpected costs.</source>
         <comment>Are you sure you want to translate %n strings via translator API?
@@ -1212,43 +1212,43 @@ Abhängig von der Übersetzer-API kann dies zu unerwarteten Kosten führen.</num
         </translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/editor_tab.py" line="620"/>
+        <location filename="src/ui/translation_editor/editor/editor_tab.py" line="623"/>
         <source>Additional instructions for the translator:</source>
         <translation>Zusätzliche Anweisungen für den Übersetzer:</translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/editor_tab.py" line="646"/>
+        <location filename="src/ui/translation_editor/editor/editor_tab.py" line="649"/>
         <source>Save before export?</source>
         <translation>Vor dem Export speichern?</translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/editor_tab.py" line="649"/>
+        <location filename="src/ui/translation_editor/editor/editor_tab.py" line="652"/>
         <source>Do you want to save the translation before exporting? Unsaved changes are not exported.</source>
         <translation>Möchtest du die Übersetzung vor dem Exportieren speichern? Ungespeicherte Änderungen werden nicht exportiert.</translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/editor_tab.py" line="658"/>
+        <location filename="src/ui/translation_editor/editor/editor_tab.py" line="661"/>
         <source>Export only</source>
         <translation>Nur exportieren</translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/editor_tab.py" line="661"/>
+        <location filename="src/ui/translation_editor/editor/editor_tab.py" line="664"/>
         <source>Save and export</source>
         <translation>Speichern und exportieren</translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/editor_tab.py" line="669"/>
+        <location filename="src/ui/translation_editor/editor/editor_tab.py" line="672"/>
         <source>Export Translation (DSD Format only)</source>
         <translation>Übersetzung exportieren (nur DSD-Format)</translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/editor_tab.py" line="697"/>
+        <location filename="src/ui/translation_editor/editor/editor_tab.py" line="700"/>
         <source>Reset selected String(s)</source>
         <translation>Ausgewählte(n) String(s) zurücksetzen</translation>
     </message>
     <message>
         <location filename="src/ui/translation_editor/editor/editor_tab.py" line="478"/>
-        <location filename="src/ui/translation_editor/editor/editor_tab.py" line="682"/>
+        <location filename="src/ui/translation_editor/editor/editor_tab.py" line="685"/>
         <source>Success!</source>
         <translation>Erfolgreich!</translation>
     </message>
@@ -1274,39 +1274,39 @@ Abhängig von der Übersetzer-API kann dies zu unerwarteten Kosten führen.</num
     </message>
     <message>
         <location filename="src/ui/translation_editor/editor/editor_tab.py" line="524"/>
-        <location filename="src/ui/translation_editor/editor/editor_tab.py" line="583"/>
-        <location filename="src/ui/translation_editor/editor/editor_tab.py" line="623"/>
+        <location filename="src/ui/translation_editor/editor/editor_tab.py" line="586"/>
+        <location filename="src/ui/translation_editor/editor/editor_tab.py" line="626"/>
         <source>Cancel</source>
         <translation>Abbrechen</translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/editor_tab.py" line="578"/>
-        <location filename="src/ui/translation_editor/editor/editor_tab.py" line="622"/>
+        <location filename="src/ui/translation_editor/editor/editor_tab.py" line="581"/>
+        <location filename="src/ui/translation_editor/editor/editor_tab.py" line="625"/>
         <source>Continue</source>
         <translation>Fortfahren</translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/editor_tab.py" line="575"/>
+        <location filename="src/ui/translation_editor/editor/editor_tab.py" line="578"/>
         <source>Don&apos;t show again</source>
         <translation>Nicht erneut zeigen</translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/editor_tab.py" line="683"/>
+        <location filename="src/ui/translation_editor/editor/editor_tab.py" line="686"/>
         <source>Translation successfully exported.</source>
         <translation>Übersetzung erfolgreich exportiert.</translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/editor_tab.py" line="699"/>
+        <location filename="src/ui/translation_editor/editor/editor_tab.py" line="702"/>
         <source>Are you sure you want to reset the selected string(s)?</source>
         <translation>Bist du sicher, dass du die ausgewählten String(s) zurücksetzen möchtest?</translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/editor_tab.py" line="705"/>
+        <location filename="src/ui/translation_editor/editor/editor_tab.py" line="708"/>
         <source>No</source>
         <translation>Nein</translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/editor_tab.py" line="706"/>
+        <location filename="src/ui/translation_editor/editor/editor_tab.py" line="709"/>
         <source>Yes</source>
         <translation>Ja</translation>
     </message>
@@ -1314,7 +1314,7 @@ Abhängig von der Übersetzer-API kann dies zu unerwarteten Kosten führen.</num
 <context>
     <name>EditorToolbar</name>
     <message>
-        <location filename="src/ui/translation_editor/editor/editor_toolbar.py" line="122"/>
+        <location filename="src/ui/translation_editor/editor/editor_toolbar.py" line="125"/>
         <source>Filter options</source>
         <translation>Filteroptionen</translation>
     </message>
@@ -1329,7 +1329,7 @@ Abhängig von der Übersetzer-API kann dies zu unerwarteten Kosten führen.</num
         <translation>Suchen und ersetzen</translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor/editor_toolbar.py" line="95"/>
+        <location filename="src/ui/translation_editor/editor/editor_toolbar.py" line="96"/>
         <source>Translate with API</source>
         <translation>Mit der API übersetzen</translation>
     </message>
@@ -3970,42 +3970,42 @@ Auf &quot;Mehr Details&quot; klicken, um den verwendeten Filter anzusehen.</tran
 <context>
     <name>TranslationGlossary</name>
     <message>
-        <location filename="src/core/translation_context/glossary.py" line="72"/>
+        <location filename="src/core/translation_context/glossary.py" line="71"/>
         <source>Custom</source>
         <translation>Benutzerdefiniert</translation>
     </message>
     <message>
-        <location filename="src/core/translation_context/glossary.py" line="74"/>
+        <location filename="src/core/translation_context/glossary.py" line="73"/>
         <source>Current mod</source>
         <translation>Aktuelle Mod</translation>
     </message>
     <message>
-        <location filename="src/core/translation_context/glossary.py" line="76"/>
+        <location filename="src/core/translation_context/glossary.py" line="75"/>
         <source>Database</source>
         <translation>Datenbank</translation>
     </message>
     <message>
-        <location filename="src/core/translation_context/glossary.py" line="82"/>
+        <location filename="src/core/translation_context/glossary.py" line="81"/>
         <source>The term comes from the user-configured glossary.</source>
         <translation>Der Begriff aus dem nutzerkonfigurierten Glossar.</translation>
     </message>
     <message>
-        <location filename="src/core/translation_context/glossary.py" line="87"/>
+        <location filename="src/core/translation_context/glossary.py" line="86"/>
         <source>The term comes from the currently edited translation.</source>
         <translation>Der Begriff kommt aus der aktuell bearbeiteten Übersetzung.</translation>
     </message>
     <message>
-        <location filename="src/core/translation_context/glossary.py" line="92"/>
+        <location filename="src/core/translation_context/glossary.py" line="91"/>
         <source>The term comes from the translation database.</source>
         <translation>Der Begriff kommt aus der Übersetzungsdatenbank.</translation>
     </message>
     <message>
-        <location filename="src/core/translation_context/glossary.py" line="426"/>
+        <location filename="src/core/translation_context/glossary.py" line="424"/>
         <source>Collecting glossary terms...</source>
         <translation>Glossarbegriffe werden gesammelt...</translation>
     </message>
     <message>
-        <location filename="src/core/translation_context/glossary.py" line="452"/>
+        <location filename="src/core/translation_context/glossary.py" line="450"/>
         <source>Scanning for glossary terms...</source>
         <translation>Nach Glossarbegriffen scannen...</translation>
     </message>

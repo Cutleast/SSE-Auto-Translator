@@ -14,7 +14,6 @@ from cutleast_core_lib.core.multithreading.progress import (
     update,
 )
 from cutleast_core_lib.core.utilities.localized_enum import LocalizedEnum
-from cutleast_core_lib.core.utilities.typing_utils import not_none
 from cutleast_core_lib.core.utilities.unique import unique
 from pydantic import BaseModel
 from PySide6.QtCore import QObject
@@ -190,23 +189,22 @@ class TranslationGlossary(QObject):
     def __get_names_from_string_list(self, strings: StringList) -> dict[str, str]:
         names: dict[str, Counter[str]] = {}
         for string in strings:
-            if (
-                string.status
-                in [
-                    StringStatus.NoTranslationRequired,
-                    StringStatus.TranslationComplete,
-                ]
+            # Existing databases may contain inconsistent strings with a "complete"
+            # status but without a translation (see issue #224)
+            if string.string is None:
+                continue
+
+            if string.status in [
+                StringStatus.NoTranslationRequired,
+                StringStatus.TranslationComplete,
                 # the following is a workaround for base game strings as the Vanilla
                 # database strings have no status
                 # TODO: Remove when implementing issue #137
-                or (
-                    string.status == StringStatus.NoneStatus
-                    and string.string is not None
-                )
-            ) and TranslationGlossary.is_term_name(string):
+                StringStatus.NoneStatus,
+            ] and TranslationGlossary.is_term_name(string):
                 original: str = remove_non_text(string.original)
                 counter: Counter[str] = names.setdefault(original, Counter())
-                counter.update([remove_non_text(not_none(string.string))])
+                counter.update([remove_non_text(string.string)])
 
         return {name: counter.most_common(1)[0][0] for name, counter in names.items()}
 
