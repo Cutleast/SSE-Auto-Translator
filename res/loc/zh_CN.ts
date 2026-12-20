@@ -1152,7 +1152,7 @@ If you don’t have a Nexus Mods Premium account SSE-AT must be linked to &quot;
         <translation>是</translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor_page.py" line="247"/>
+        <location filename="src/ui/translation_editor/editor_page.py" line="248"/>
         <source>Close translation</source>
         <translation type="unfinished"></translation>
     </message>

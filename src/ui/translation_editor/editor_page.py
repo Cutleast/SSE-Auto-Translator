@@ -203,10 +203,11 @@ class EditorPage(QSplitter):
             return
 
         self.__tabs.pop(translation)
-
         self.__tab_list_widget.takeTopLevelItem(
             self.__tab_list_widget.invisibleRootItem().indexOfChild(item)
         )
+        self.__page_widget.removeWidget(tab)
+        tab.deleteLater()
 
         if self.tabs:
             self.__set_tab(self.tabs[-1])

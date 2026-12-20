@@ -1154,7 +1154,7 @@ Wenn du keinen Nexus Mods Premium Account hast, muss SSE-AT mit &quot;Mod Manage
         <translation>Ja</translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor_page.py" line="247"/>
+        <location filename="src/ui/translation_editor/editor_page.py" line="248"/>
         <source>Close translation</source>
         <translation>Übersetzung schließen</translation>
     </message>
