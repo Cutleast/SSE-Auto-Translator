@@ -866,5 +866,13 @@ class EditorTab(QWidget):
 
         if self.__init_thread is not None and self.__init_thread.isRunning():
             self.__init_spinner.cancel()
+            self.__init_thread.wait()
+
+        # These objects have no Qt parent and are only referenced by this tab, so they
+        # must be deleted explicitly in the GUI thread instead of by the garbage collector.
+        self.__dialog.deleteLater()
+        self.__editor.deleteLater()
+        if self.__init_thread is not None:
+            self.__init_thread.deleteLater()
 
         return True

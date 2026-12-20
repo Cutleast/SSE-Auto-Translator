@@ -61,22 +61,22 @@
 <context>
     <name>AlertButton</name>
     <message>
-        <location filename="core-lib/src/cutleast_core_lib/ui/alerts/button.py" line="40"/>
+        <location filename="core-lib/src/cutleast_core_lib/ui/alerts/button.py" line="47"/>
         <source>There is currently one alert.</source>
         <translation>Es gibt derzeit eine Warnmeldung.</translation>
     </message>
     <message>
-        <location filename="core-lib/src/cutleast_core_lib/ui/alerts/button.py" line="42"/>
+        <location filename="core-lib/src/cutleast_core_lib/ui/alerts/button.py" line="49"/>
         <source>There are currently {num} alerts.</source>
         <translation>Es gibt derzeit {num} Warnmeldungen.</translation>
     </message>
     <message>
-        <location filename="core-lib/src/cutleast_core_lib/ui/alerts/button.py" line="45"/>
+        <location filename="core-lib/src/cutleast_core_lib/ui/alerts/button.py" line="52"/>
         <source>1 alert</source>
         <translation>1 Warnmeldung</translation>
     </message>
     <message>
-        <location filename="core-lib/src/cutleast_core_lib/ui/alerts/button.py" line="47"/>
+        <location filename="core-lib/src/cutleast_core_lib/ui/alerts/button.py" line="54"/>
         <source>{num} alerts</source>
         <translation>{num} Warnmeldungen</translation>
     </message>
@@ -493,12 +493,12 @@ Diese Liste hat nur eine Auswirkung auf Übersetzungen von Nexus Mods!</translat
 <context>
     <name>CollapsibleLabel</name>
     <message>
-        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/collapsible_label.py" line="96"/>
+        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/collapsible_label.py" line="97"/>
         <source>Reduce</source>
         <translation>Einklappen</translation>
     </message>
     <message>
-        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/collapsible_label.py" line="103"/>
+        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/collapsible_label.py" line="104"/>
         <source>Expand</source>
         <translation>Aufklappen</translation>
     </message>
@@ -506,12 +506,12 @@ Diese Liste hat nur eine Auswirkung auf Übersetzungen von Nexus Mods!</translat
 <context>
     <name>CollapsibleTextEdit</name>
     <message>
-        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/collapsible_text_edit.py" line="71"/>
+        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/collapsible_text_edit.py" line="72"/>
         <source>Reduce</source>
         <translation>Einklappen</translation>
     </message>
     <message>
-        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/collapsible_text_edit.py" line="79"/>
+        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/collapsible_text_edit.py" line="80"/>
         <source>Expand</source>
         <translation>Aufklappen</translation>
     </message>
@@ -1154,7 +1154,7 @@ Wenn du keinen Nexus Mods Premium Account hast, muss SSE-AT mit &quot;Mod Manage
         <translation>Ja</translation>
     </message>
     <message>
-        <location filename="src/ui/translation_editor/editor_page.py" line="247"/>
+        <location filename="src/ui/translation_editor/editor_page.py" line="248"/>
         <source>Close translation</source>
         <translation>Übersetzung schließen</translation>
     </message>
@@ -2852,22 +2852,22 @@ Auf &quot;Mehr Details&quot; klicken, um den verwendeten Filter anzusehen.</tran
         <translation>Vergangene Zeit:</translation>
     </message>
     <message>
-        <location filename="core-lib/src/cutleast_core_lib/ui/progress/dialog.py" line="235"/>
+        <location filename="core-lib/src/cutleast_core_lib/ui/progress/dialog.py" line="237"/>
         <source>Cancel?</source>
         <translation>Abbrechen?</translation>
     </message>
     <message>
-        <location filename="core-lib/src/cutleast_core_lib/ui/progress/dialog.py" line="238"/>
+        <location filename="core-lib/src/cutleast_core_lib/ui/progress/dialog.py" line="240"/>
         <source>Are you sure you want to cancel? This may have unwanted consequences, depending on the current running process!</source>
         <translation>Bist du sicher, dass du abbrechen möchtest? Je nach laufendem Prozess kann dies unbeabsichtigte Konsequenzen haben!</translation>
     </message>
     <message>
-        <location filename="core-lib/src/cutleast_core_lib/ui/progress/dialog.py" line="246"/>
+        <location filename="core-lib/src/cutleast_core_lib/ui/progress/dialog.py" line="248"/>
         <source>No</source>
         <translation>Nein</translation>
     </message>
     <message>
-        <location filename="core-lib/src/cutleast_core_lib/ui/progress/dialog.py" line="247"/>
+        <location filename="core-lib/src/cutleast_core_lib/ui/progress/dialog.py" line="249"/>
         <source>Yes</source>
         <translation>Ja</translation>
     </message>
@@ -3762,78 +3762,78 @@ Auf &quot;Mehr Details&quot; klicken, um den verwendeten Filter anzusehen.</tran
 <context>
     <name>StylesheetEditorWidget</name>
     <message>
-        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/stylesheet_editor.py" line="126"/>
+        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/stylesheet_editor.py" line="127"/>
         <source>Runtime preview only. Changes are discarded when the application exits.</source>
         <translation>Nur Laufzeitvorschau. Änderungen gehen beim Beenden der App verloren.</translation>
     </message>
     <message>
-        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/stylesheet_editor.py" line="135"/>
-        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/stylesheet_editor.py" line="345"/>
+        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/stylesheet_editor.py" line="136"/>
+        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/stylesheet_editor.py" line="346"/>
         <source>Line {line}, Column {column}</source>
         <translation>Zeile {line}, Spalte {column}</translation>
     </message>
     <message>
-        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/stylesheet_editor.py" line="157"/>
+        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/stylesheet_editor.py" line="158"/>
         <source>Go to previous occurrence</source>
         <translation>Zum vorherigen Treffer gehen</translation>
     </message>
     <message>
-        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/stylesheet_editor.py" line="164"/>
+        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/stylesheet_editor.py" line="165"/>
         <source>Go to next occurrence</source>
         <translation>Zum nächsten Treffer gehen</translation>
     </message>
     <message>
-        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/stylesheet_editor.py" line="171"/>
+        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/stylesheet_editor.py" line="172"/>
         <source>Hide search bar</source>
         <translation>Suchleiste ausblenden</translation>
     </message>
     <message>
-        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/stylesheet_editor.py" line="184"/>
+        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/stylesheet_editor.py" line="185"/>
         <source>Widget:</source>
         <translation>Widget:</translation>
     </message>
     <message>
-        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/stylesheet_editor.py" line="191"/>
+        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/stylesheet_editor.py" line="192"/>
         <source>Object path:</source>
         <translation>Objektpfad:</translation>
     </message>
     <message>
-        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/stylesheet_editor.py" line="200"/>
+        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/stylesheet_editor.py" line="201"/>
         <source>QSS selector:</source>
         <translation>QSS-Selektor:</translation>
     </message>
     <message>
-        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/stylesheet_editor.py" line="213"/>
+        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/stylesheet_editor.py" line="214"/>
         <source>Insert selector at cursor position</source>
         <translation>Selektor an Cursorposition einfügen</translation>
     </message>
     <message>
-        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/stylesheet_editor.py" line="231"/>
+        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/stylesheet_editor.py" line="232"/>
         <source>Inspect a widget in the application. Escape or right-click cancels.</source>
         <translation>Ein Widget in der App untersuchen. Escape oder Rechtsklick zum Abbrechen.</translation>
     </message>
     <message>
-        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/stylesheet_editor.py" line="237"/>
+        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/stylesheet_editor.py" line="238"/>
         <source>UI mode:</source>
         <translation>UI-Modus:</translation>
     </message>
     <message>
-        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/stylesheet_editor.py" line="243"/>
+        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/stylesheet_editor.py" line="244"/>
         <source>Revert runtime stylesheet</source>
         <translation>Laufzeit-Stylesheet zurücksetzen</translation>
     </message>
     <message>
-        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/stylesheet_editor.py" line="246"/>
+        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/stylesheet_editor.py" line="247"/>
         <source>Apply runtime stylesheet</source>
         <translation>Laufzeit-Stylesheet anwenden</translation>
     </message>
     <message>
-        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/stylesheet_editor.py" line="376"/>
+        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/stylesheet_editor.py" line="366"/>
         <source>Theme changed</source>
         <translation>Theme geändert</translation>
     </message>
     <message>
-        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/stylesheet_editor.py" line="379"/>
+        <location filename="core-lib/src/cutleast_core_lib/ui/widgets/stylesheet_editor.py" line="369"/>
         <source>The application theme has changed. Do you want to reset the stylesheet to the current theme?</source>
         <translation>Das App-Theme hat sich geändert. Möchtest du das Stylesheet auf das aktuelle Theme zurücksetzen?</translation>
     </message>

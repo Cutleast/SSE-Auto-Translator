@@ -1,6 +1,13 @@
+# v3.3.3
+
+**RECOMMENDED** when updating from v3.2.x: Because of a change to how SSE-AT is built, it is strongly recommended to delete everything **but** the `data` folder of your existing SSE-AT installation before updating. Your user data is kept in `data`.
+
+- Fix crash due to leaking progress dialog
+- Fix memory leak of closed editor tabs
+
 # v3.3.2
 
-**RECOMMENDED** when updating from v2.x: Because of a change to how SSE-AT is built, it is strongly recommended to delete everything **but** the `data` folder of your existing SSE-AT installation before updating. Your user data is kept in `data`.
+**RECOMMENDED** when updating from v3.2.x: Because of a change to how SSE-AT is built, it is strongly recommended to delete everything **but** the `data` folder of your existing SSE-AT installation before updating. Your user data is kept in `data`.
 
 - Add Ctrl+F5 shortcut to translate the selected strings with the translator API directly from the editor's string list
 - The toolbar no longer suggests the online scan as the next step when it is unavailable and suggests building the output instead
@@ -10,7 +17,7 @@
 
 # v3.3.1 (Hotfix)
 
-**RECOMMENDED** when updating from v2.x: Because of a change to how SSE-AT is built, it is strongly recommended to delete everything **but** the `data` folder of your existing SSE-AT installation before updating. Your user data is kept in `data`.
+**RECOMMENDED** when updating from v3.2.x: Because of a change to how SSE-AT is built, it is strongly recommended to delete everything **but** the `data` folder of your existing SSE-AT installation before updating. Your user data is kept in `data`.
 
 - Fix crash when certain Window Runtimes are missing
 
